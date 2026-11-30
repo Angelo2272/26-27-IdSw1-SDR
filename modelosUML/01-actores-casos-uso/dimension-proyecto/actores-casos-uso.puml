@@ -9,8 +9,8 @@ package "Gestión de Proyectos"{
   usecase "editarProyecto()" as editarProyecto
   usecase "finalizarProyecto()" as finalizarProyecto
   usecase "abrirHistorial()" as abrirHistorial
-  usecase "asignarPersonal()" as asignarPersonal
-  usecase "desasignarPersonal()" as desasignarPersonal
+  usecase "asignarPersona()" as asignarPersona
+  usecase "desasignarPersona()" as desasignarPersona
 }
 
 admin -- abrirProyecto
@@ -18,7 +18,7 @@ admin -- abrirProyectos
 admin -- editarProyecto
 admin -- finalizarProyecto
 admin -- abrirHistorial
-admin -- asignarPersonal
-admin -- desasignarPersonal
+admin -- asignarPersona
+admin -- desasignarPersona
 
 @enduml
