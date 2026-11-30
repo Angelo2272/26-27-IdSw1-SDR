@@ -1,6 +1,6 @@
 <div align=right>
 
-|[![](https://img.shields.io/badge/-Inicio-24292e?style=flat&logo=Emlakjet&logoColor=white)](/README.md) [![](https://img.shields.io/badge/-RUP-24292e?style=flat&logo=Elsevier&logoColor=white)](/RUP/README.md) [![](https://img.shields.io/badge/-Modelo_del_dominio-24292e?style=flat&logo=freedesktop.org&logoColor=white)](/RUP/00-modelo-del-dominio/README.md) [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=flat&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md) [![](https://img.shields.io/badge/-Sesiones-24292e?style=flat&logo=buffer&logoColor=white)](/documentos/sesiones/README.md) [![](https://img.shields.io/badge/-Evidencias-24292e?style=flat&logo=googlesheets&logoColor=white)](/evidencias/sesion01/)
+|[![](https://img.shields.io/badge/-Inicio-24292e?style=flat&logo=Emlakjet&logoColor=white)](/README.md) [![](https://img.shields.io/badge/-RUP-24292e?style=flat&logo=Elsevier&logoColor=white)](/RUP/README.md) [![](https://img.shields.io/badge/-Modelo_del_dominio-24292e?style=flat&logo=freedesktop.org&logoColor=white)](/RUP/00-modelo-del-dominio/README.md) [![](https://img.shields.io/badge/-Diagrama_de_contexto-24292e?style=flat&logo=thealgorithms&logoColor=white)](/RUP/01-actores-casos-uso/README.md#diagrama-de-contexto) [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=flat&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md) [![](https://img.shields.io/badge/-Sesiones-24292e?style=flat&logo=buffer&logoColor=white)](/documentos/sesiones/README.md) [![](https://img.shields.io/badge/-Evidencias-24292e?style=flat&logo=googlesheets&logoColor=white)](/evidencias/sesion01/)
 |-:
 
 </div>
@@ -44,7 +44,7 @@
 ## 2. Ciclos de Vida y Diagramas de Estados
 
 ### 2.1. Estados de la Propuesta
-Modela las transiciones que experimenta una propuesta desde su registro preliminar (`EXPRESION_DE_INTERES`), pasando por su entrega formal a convocatoria, hasta su resolución (`OBTENIDO`, `RECHAZADO`, `DESCARTADO`). Al ser aprobada (`OBTENIDO`), pasa a considerarse Proyecto.
+Modela las transiciones que experimenta una propuesta desde su registro preliminar (`Expresión de interés`), pasando por su entrega formal a convocatoria, hasta su resolución (`Obtenido`, `Rechazado`, `Descartado`, `No aceptado`). Al ser aprobada (`Obtenido`), pasa a considerarse Proyecto.
 
 <div align="center">
 
@@ -56,7 +56,7 @@ Modela las transiciones que experimenta una propuesta desde su registro prelimin
 </div>
 
 ### 2.2. Estados del Informe
-Modela el flujo de tramitación de los informes solicitados por organismos externos de acreditación y estadística (`Solicitado` $\rightarrow$ `En Elaboración` $\rightarrow$ `En Revisión` $\rightarrow$ `Entregado`).
+Modela el flujo de tramitación de los informes solicitados por organismos externos de acreditación y estadística (`Solicitado` $\rightarrow$ `En elaboración` $\rightarrow$ `En revisión` $\rightarrow$ `Entregado`).
 
 <div align="center">
 
@@ -64,6 +64,18 @@ Modela el flujo de tramitación de los informes solicitados por organismos exter
 | :---: |
 | ![](/images/00-modelo-del-dominio/diagrama-de-estados-informe.svg) |
 | *Fuente: [diagrama-de-estados-informe.puml](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-informe.puml)* |
+
+</div>
+
+### 2.3. Estados del Proyecto
+Modela el ciclo de vida de un proyecto desde la aprobación de la propuesta hasta su cierre definitivo tras superar la revisión correspondiente (`En ejecución` $\rightarrow$ `En revisión` $\rightarrow$ `Completado`).
+
+<div align="center">
+
+| Diagrama de Estados — Proyecto |
+| :---: |
+| ![](/images/00-modelo-del-dominio/diagrama-de-estados-proyecto.svg) |
+| *Fuente: [diagrama-de-estados-proyecto.puml](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-proyecto.puml)* |
 
 </div>
 

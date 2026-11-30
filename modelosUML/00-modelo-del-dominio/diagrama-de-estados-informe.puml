@@ -1,19 +1,22 @@
 @startuml
 
 state "Solicitado" as Solicitado
-state "En Elaboración" as Elaboracion
-state "En Revisión" as Revision
+state "Pendiente asignación" as PendienteAsignacion
+state "En elaboración" as EnElaboracion
+state "En revisión" as EnRevision
 state "Entregado" as Entregado
 
 [*] --> Solicitado
 
-Solicitado --> Elaboracion : recibe solicitud
+Solicitado --> PendienteAsignacion : recibir solicitud
 
-Elaboracion --> Revision : completar informe
+PendienteAsignacion --> EnElaboracion : asignar responsable
 
-Revision --> Elaboracion : rechazar informe
+EnElaboracion --> EnRevision : completar informe
 
-Revision --> Entregado : validar informe
+EnRevision --> EnElaboracion : rechazar informe
+
+EnRevision --> Entregado : validar informe y entregar informe
 
 Entregado --> [*]
 

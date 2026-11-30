@@ -9,6 +9,7 @@
 
 [![](https://img.shields.io/badge/-Inicio-24292e?style=for-the-badge&logo=github&logoColor=white)](/README.md)
 [![](https://img.shields.io/badge/-Modelo_del_Dominio-24292e?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](/RUP/00-modelo-del-dominio/README.md)
+[![](https://img.shields.io/badge/-Diagrama_de_Contexto-24292e?style=for-the-badge&logo=thealgorithms&logoColor=white)](/RUP/01-actores-casos-uso/README.md#diagrama-de-contexto)
 [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=for-the-badge&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md)
 [![](https://img.shields.io/badge/-Sesiones-24292e?style=for-the-badge&logo=googlemeet&logoColor=white)](/documentos/sesiones/README.md)
 [![](https://img.shields.io/badge/-Evidencias-24292e?style=for-the-badge&logo=googlesheets&logoColor=white)](/evidencias/sesion01/)
@@ -33,7 +34,7 @@ Describe las interacciones de los actores con el sistema y los requisitos funcio
 
 * **[Actores y Casos de Uso](/RUP/01-actores-casos-uso/README.md):** Identificación y justificación de roles y metas de usuario.
 * **[Diagramas UML de Casos de Uso](/modelosUML/01-actores-casos-uso/):** Modelado modular por áreas de negocio.
-* **Diagramas de Contexto:** Autómata de navegación de estados de interfaz.
+* **[Diagrama de Contexto de Navegación](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml):** Autómata de navegación de estados de interfaz.
 * **Casos de Uso Detallados:** Detalle de flujos con autómatas PlantUML.
 * **Prototipos de Interfaz:** Wireframes de interacción visual diseñados con PlantUML Salt.
 
