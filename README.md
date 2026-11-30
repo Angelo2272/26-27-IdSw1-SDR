@@ -23,8 +23,10 @@
 Describe la estructura lógica del negocio, las entidades de datos y sus ciclos de vida.
 
 * **[Diagrama de Clases](/modelosUML/00-modelo-del-dominio/diagrama-de-clases.puml)** 
+* **[Diagrama de Objetos](/modelosUML/00-modelo-del-dominio/diagrama-de-objetos.puml)**
 * **[Diagrama de Estados — Propuesta](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-propuesta.puml)**
 * **[Diagrama de Estados — Informe](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-informe.puml)**
+* **[Diagrama de Estados — Proyecto](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-proyecto.puml)**
 
 ---
 
@@ -56,7 +58,7 @@ Apuntes oficiales, acuerdos de alcance y registros de campo de las reuniones con
 │   ├── 00-modelo-del-dominio/          # Fichas y justificaciones del Modelo del Dominio
 │   └── 01-actores-casos-uso/           # Catálogo preliminar y detalle de Casos de Uso
 ├── modelosUML/                         # Fuentes PlantUML (.puml)
-│   ├── 00-modelo-del-dominio/          # Clases y estados del dominio
+│   ├── 00-modelo-del-dominio/          # Clases, objetos y estados del dominio
 │   └── 01-actores-casos-uso/           # Diagramas de casos de uso y navegación
 ├── images/                             # Exportaciones vectoriales (.svg)
 │   ├── 00-modelo-del-dominio/          # Gráficos compilados del dominio
