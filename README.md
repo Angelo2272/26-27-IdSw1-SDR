@@ -13,6 +13,8 @@
 [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=for-the-badge&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md)
 [![](https://img.shields.io/badge/-Sesiones-24292e?style=for-the-badge&logo=googlemeet&logoColor=white)](/documentos/sesiones/README.md)
 [![](https://img.shields.io/badge/-Evidencias-24292e?style=for-the-badge&logo=googlesheets&logoColor=white)](/evidencias/sesion01/)
+[![](https://img.shields.io/badge/-Priorización-24292e?style=for-the-badge&logo=ticktick&logoColor=white)](/RUP/01-actores-casos-uso/priorizacion.md)
+[![](https://img.shields.io/badge/-Uso_de_IA-24292e?style=for-the-badge&logo=probot&logoColor=white)](/AI-uso.md)
 
 </div>
 
@@ -37,6 +39,7 @@ Describe las interacciones de los actores con el sistema y los requisitos funcio
 * **[Actores y Casos de Uso](/RUP/01-actores-casos-uso/README.md):** Identificación y justificación de roles y metas de usuario.
 * **[Diagramas UML de Casos de Uso](/modelosUML/01-actores-casos-uso/):** Modelado modular por áreas de negocio.
 * **[Diagrama de Contexto de Navegación](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml):** Autómata de navegación de estados de interfaz.
+* **[Priorización de Casos de Uso](/RUP/01-actores-casos-uso/priorizacion.md):** Tabla de prioridades (Alta, Media, Baja) alineada con el diagrama de contexto.
 * **Casos de Uso Detallados:** Detalle de flujos con autómatas PlantUML.
 * **Prototipos de Interfaz:** Wireframes de interacción visual diseñados con PlantUML Salt.
 
@@ -66,4 +69,5 @@ Apuntes oficiales, acuerdos de alcance y registros de campo de las reuniones con
 ├── documentos/                         # Minutas oficiales de entrevistas
 │   └── sesiones/                       # Registro de acuerdos con el cliente
 ├── evidencias/                         # Formatos originales provistos por el cliente
+└── AI-uso.md                           # Declaración de uso responsable de IA
 ```
