@@ -20,7 +20,6 @@
 | filtrarRegistros() | Alta |
 | generarInforme() | Alta |
 | descargarInforme() | Alta |
-| completarGestion() | Media |
 | crearConvocatoria() | Media |
 | crearPersona() | Media |
 | crearOrganismo() | Media |
