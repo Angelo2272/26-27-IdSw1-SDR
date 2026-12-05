@@ -15,11 +15,10 @@ CONVOCATORIA_ABIERTO -[#green]-> abrirConvocatorias
 
 state abrirConvocatorias as "abrirConvocatorias()" {
 
-    state " " as c
+    state " " as MostrandoLista
 
-    [*] -[#green]-> c
-
-    c -[#green]-> [*]
+    [*] -[#green]-> MostrandoLista
+    MostrandoLista -[#green]-> [*]
     note on link
     <b>Sistema</b> presenta listado de convocatorias
     • Permite solicitar abrir convocatoria
