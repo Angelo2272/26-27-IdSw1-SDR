@@ -39,6 +39,8 @@ package "Gestión de Persona" {
   usecase "crearPersona()" as UC_CrearPers
   usecase "editarPersona()" as UC_EditarPers
   usecase "eliminarPersona()" as UC_EliminarPers
+  usecase "asignarATrabajo()" as UC_AsignarTrabajo
+  usecase "desasignarDeTrabajo()" as UC_DesasignarTrabajo
 }
 
 UC_AbrirProp -- Administrador
@@ -67,5 +69,7 @@ Administrador -- UC_AbrirPerss
 Administrador -- UC_CrearPers
 Administrador -- UC_EditarPers
 Administrador -- UC_EliminarPers
+Administrador -- UC_AsignarTrabajo
+Administrador -- UC_DesasignarTrabajo
 
 @enduml
