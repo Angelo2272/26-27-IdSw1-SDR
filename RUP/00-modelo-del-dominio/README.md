@@ -1,6 +1,6 @@
 <div align=right>
 
-|[![](https://img.shields.io/badge/-Inicio-24292e?style=flat&logo=Emlakjet&logoColor=white)](/README.md) [![](https://img.shields.io/badge/-RUP-24292e?style=flat&logo=Elsevier&logoColor=white)](/RUP/README.md) [![](https://img.shields.io/badge/-Modelo_del_dominio-24292e?style=flat&logo=freedesktop.org&logoColor=white)](/RUP/00-modelo-del-dominio/README.md) [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=flat&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md) [![](https://img.shields.io/badge/-Sesiones-24292e?style=flat&logo=buffer&logoColor=white)](/documentos/sesiones/README.md) [![](https://img.shields.io/badge/-Evidencias-24292e?style=flat&logo=googlesheets&logoColor=white)](/evidencias/sesion01/)
+|[![](https://img.shields.io/badge/-Inicio-24292e?style=flat&logo=Emlakjet&logoColor=white)](/README.md) [![](https://img.shields.io/badge/-RUP-24292e?style=flat&logo=Elsevier&logoColor=white)](/RUP/README.md) [![](https://img.shields.io/badge/-Modelo_del_dominio-24292e?style=flat&logo=freedesktop.org&logoColor=white)](/RUP/00-modelo-del-dominio/README.md) [![](https://img.shields.io/badge/-Diagrama_de_contexto-24292e?style=flat&logo=thealgorithms&logoColor=white)](/RUP/01-actores-casos-uso/README.md#diagrama-de-contexto) [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=flat&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md) [![](https://img.shields.io/badge/-Detalle_Casos_de_Uso-24292e?style=flat&logo=readthedocs&logoColor=white)](/RUP/02-detalle-casos-uso/README.md) [![](https://img.shields.io/badge/-Sesiones-24292e?style=flat&logo=buffer&logoColor=white)](/documentos/sesiones/README.md) [![](https://img.shields.io/badge/-Evidencias-24292e?style=flat&logo=googlesheets&logoColor=white)](/evidencias/sesion01/) [![](https://img.shields.io/badge/-Priorización-24292e?style=flat&logo=ticktick&logoColor=white)](/RUP/01-actores-casos-uso/priorizacion.md) [![](https://img.shields.io/badge/-Uso_de_IA-24292e?style=flat&logo=probot&logoColor=white)](/AI-uso.md)
 |-:
 
 </div>
@@ -41,9 +41,24 @@
 
 ---
 
-## 2. Ciclos de Vida y Diagramas de Estados
+## 2. Diagrama de Objetos
 
-### 2.1. Estados de la Propuesta
+Instanciación concreta del modelo del dominio que ejemplifica la operativa real de la OTRI a partir del registro de convocatorias y propuestas (caso real basado en SODERCAN y el proyecto *Proteína Circular - PROCI*). Muestra cómo interactúan las instancias de entidades, el personal asignado (gestores, investigadores y auditores) y los informes emitidos y solicitados.
+
+<div align="center">
+
+| Diagrama de Objetos |
+| :---: |
+| ![](/images/00-modelo-del-dominio/Diagrama-de-objetos.svg) |
+| *Fuente: [diagrama-de-objetos.puml](/modelosUML/00-modelo-del-dominio/diagrama-de-objetos.puml)* |
+
+</div>
+
+---
+
+## 3. Ciclos de Vida y Diagramas de Estados
+
+### 3.1. Estados de la Propuesta
 Modela las transiciones que experimenta una propuesta desde su registro preliminar (`Expresión de interés`), pasando por su entrega formal a convocatoria, hasta su resolución (`Obtenido`, `Rechazado`, `Descartado`, `No aceptado`). Al ser aprobada (`Obtenido`), pasa a considerarse Proyecto.
 
 <div align="center">
@@ -55,7 +70,7 @@ Modela las transiciones que experimenta una propuesta desde su registro prelimin
 
 </div>
 
-### 2.2. Estados del Informe
+### 3.2. Estados del Informe
 Modela el flujo de tramitación de los informes solicitados por organismos externos de acreditación y estadística (`Solicitado` $\rightarrow$ `En elaboración` $\rightarrow$ `En revisión` $\rightarrow$ `Entregado`).
 
 <div align="center">
@@ -67,7 +82,7 @@ Modela el flujo de tramitación de los informes solicitados por organismos exter
 
 </div>
 
-### 2.3. Estados del Proyecto
+### 3.3. Estados del Proyecto
 Modela el ciclo de vida de un proyecto desde la aprobación de la propuesta hasta su cierre definitivo tras superar la revisión correspondiente (`En ejecución` $\rightarrow$ `En revisión` $\rightarrow$ `Completado`).
 
 <div align="center">
@@ -81,9 +96,9 @@ Modela el ciclo de vida de un proyecto desde la aprobación de la propuesta hast
 
 ---
 
-## 3. Glosario
+## 4. Glosario
 
-### 3.1. Entidades del Dominio
+### 4.1. Entidades del Dominio
 
 | Entidad | Definición de Negocio |
 | :--- | :--- |
@@ -98,7 +113,7 @@ Modela el ciclo de vida de un proyecto desde la aprobación de la propuesta hast
 | **`Auditor`** | Perfil responsable de la inspección, control y validación de las cuentas y justificaciones de proyectos. |
 | **`Informe`** | Documento estructurado emitido por la OTRI para justificaciones, auditorías o estadísticas. |
 
-### 3.2. Relaciones del Negocio
+### 4.2. Relaciones del Negocio
 
 | Relación | Entidades | Definición y Alcance |
 | :--- | :---: | :--- |

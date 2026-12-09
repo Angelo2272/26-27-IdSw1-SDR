@@ -1,0 +1,31 @@
+@startuml abrirConvocatorias
+
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+state CONVOCATORIA_ABIERTO
+state CONVOCATORIAS_ABIERTO
+
+SISTEMA_DISPONIBLE -[#green]-> abrirConvocatorias
+note on link
+<b>Administrador</b> solicita abrir convocatorias
+end note
+
+CONVOCATORIA_ABIERTO -[#green]-> abrirConvocatorias
+
+state abrirConvocatorias as "abrirConvocatorias()" {
+
+    state " " as MostrandoLista
+
+    [*] -[#green]-> MostrandoLista
+    MostrandoLista -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta listado de convocatorias
+    • Permite solicitar abrir convocatoria
+    • Permite solicitar crear convocatoria
+    end note
+}
+
+abrirConvocatorias -[#green]-> CONVOCATORIAS_ABIERTO
+
+@enduml

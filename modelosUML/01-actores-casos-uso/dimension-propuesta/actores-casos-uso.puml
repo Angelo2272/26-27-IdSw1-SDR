@@ -11,12 +11,13 @@ package "Gestión de Propuestas" {
   usecase "abrirPropuestas()" as UC_AbrirProps
   usecase "crearPropuesta()" as UC_CrearProp
   usecase "editarPropuesta()" as UC_EditarProp
-  usecase "asignarPersonal()" as UC_Asignar
-  usecase "desasignarPersonal()" as UC_Desasignar
+  usecase "asignarPersona()" as UC_Asignar
+  usecase "desasignarPersona()" as UC_Desasignar
   usecase "concederPropuesta()" as UC_Conceder
   usecase "descartarPropuesta()" as UC_Descartar
   usecase "rechazarPropuesta()" as UC_Rechazar
   usecase "entregarPropuesta()" as UC_Entregar
+  usecase "eliminarPropuesta()" as UC_Eliminar
 }
 
 package "Acceso al Sistema" {
@@ -38,6 +39,8 @@ package "Gestión de Persona" {
   usecase "crearPersona()" as UC_CrearPers
   usecase "editarPersona()" as UC_EditarPers
   usecase "eliminarPersona()" as UC_EliminarPers
+  usecase "asignarATrabajo()" as UC_AsignarTrabajo
+  usecase "desasignarDeTrabajo()" as UC_DesasignarTrabajo
 }
 
 UC_AbrirProp -- Administrador
@@ -50,6 +53,7 @@ UC_Conceder -- Administrador
 UC_Descartar -- Administrador
 UC_Rechazar -- Administrador
 UC_Entregar -- Administrador
+UC_Eliminar -- Administrador
 
 UsuarioNoLogueado -- UC_Iniciar
 Administrador -- UC_Cerrar
@@ -65,5 +69,7 @@ Administrador -- UC_AbrirPerss
 Administrador -- UC_CrearPers
 Administrador -- UC_EditarPers
 Administrador -- UC_EliminarPers
+Administrador -- UC_AsignarTrabajo
+Administrador -- UC_DesasignarTrabajo
 
 @enduml

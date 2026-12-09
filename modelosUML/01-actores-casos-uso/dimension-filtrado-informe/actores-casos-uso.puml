@@ -6,12 +6,12 @@ skinparam nodesep 12
 
 actor "Administrador" as admin
 
-package "Gestión de Organismos Externos" {
-    usecase crearOrganismoExterno as "crearOrganismoExterno()"
-    usecase abrirOrganismoExterno as "abrirOrganismoExterno()"
-    usecase abrirOrganismosExternos as "abrirOrganismosExternos()"
-    usecase editarOrganismoExterno as "editarOrganismoExterno()"
-    usecase eliminarOrganismoExterno as "eliminarOrganismoExterno()"
+package "Gestión de Organismos" {
+    usecase crearOrganismo as "crearOrganismo()"
+    usecase abrirOrganismo as "abrirOrganismo()"
+    usecase abrirOrganismos as "abrirOrganismos()"
+    usecase editarOrganismo as "editarOrganismo()"
+    usecase eliminarOrganismo as "eliminarOrganismo()"
 }
 
 package "Gestión de Informes" {
@@ -24,11 +24,11 @@ package "Gestión de Informes" {
     usecase filtrarRegistros as "filtrarRegistros()"
 }
 
-crearOrganismoExterno -- admin
-abrirOrganismoExterno -- admin
-abrirOrganismosExternos -- admin
-editarOrganismoExterno -- admin
-eliminarOrganismoExterno -- admin
+crearOrganismo -- admin
+abrirOrganismo -- admin
+abrirOrganismos -- admin
+editarOrganismo -- admin
+eliminarOrganismo -- admin
 
 admin -- abrirInformes
 admin -- abrirInforme
