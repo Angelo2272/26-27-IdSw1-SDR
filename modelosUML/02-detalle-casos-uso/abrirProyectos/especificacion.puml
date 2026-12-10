@@ -1,0 +1,32 @@
+@startuml abrirProyectos
+
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+state PROYECTO_ABIERTO
+state PROYECTOS_ABIERTO
+
+SISTEMA_DISPONIBLE -[#green]-> abrirProyectos
+note on link
+<b>Administrador</b> solicita abrir proyectos
+end note
+
+PROYECTO_ABIERTO -[#green]-> abrirProyectos
+
+state abrirProyectos as "abrirProyectos()" {
+
+    state " " as MostrandoLista
+
+    [*] -[#green]-> MostrandoLista
+    MostrandoLista -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta listado de proyectos
+    • Permite solicitar abrir proyecto
+    • Permite solicitar eliminar proyecto
+    • Permite solicitar completar gestión
+    end note
+}
+
+abrirProyectos -[#green]-> PROYECTOS_ABIERTO
+
+@enduml
