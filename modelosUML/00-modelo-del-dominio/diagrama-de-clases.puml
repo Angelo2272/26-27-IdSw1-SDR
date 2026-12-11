@@ -17,8 +17,6 @@ class Informe
 
 class Investigador 
 
-class Auditor
-
 class Proyecto
 
 class GestorDeProyecto
@@ -36,14 +34,12 @@ Convocatoria -- Propuesta: recibe >
 EntidadFinanciera -- Proyecto : financia > 
 
 Personal <|-- Investigador
-Personal <|-- Auditor
 Personal <|-- GestorDePropuesta
 Personal <|-- GestorDeProyecto 
 
 Propuesta -u- GestorDePropuesta : expone <
 Proyecto -u- GestorDeProyecto : coordina < 
-Proyecto -u- Auditor: revisa <
-Propuesta -u- Investigador : presenta y coordina < 
+Propuesta -u- Investigador : presenta < 
 Proyecto -u- Investigador: ejecuta <
 
 OrganismoExterno -d- Informe: solicita >
