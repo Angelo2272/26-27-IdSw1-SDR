@@ -9,7 +9,7 @@ Este documento recoge de forma transparente el uso de herramientas de Inteligenc
 | Integrante | Herramienta / Modelo | Periodo de uso | Uso principal |
 | :--- | :--- | :--- | :--- |
 | **Carlos Alvarado** | Antigravity CLI (Gemini) | 2026-10-28 – 2026-12-03 | Estructura inicial del repositorio y plantillas, iteraciones del modelo del dominio (clases, relaciones, atributos, objetos), diagramas de actores y casos de uso, compilación PlantUML/SVG, coherencia de `README.md` y contraste de priorizaciones. |
-| *[Integrante 2]* | *[Herramienta]* | *[Fechas]* | *[Uso principal]* |
+| **Nicolás Navas Suasnavas** | Gemini (y flujo asistido con Antigravity / herramientas de apoyo) | 2026-10 – 2026-12 | Modelado y refinamiento iterativo en PlantUML (modelo del dominio, diagramas de clases, objetos y estados), casos de uso (identificación de actores/casos, inclusión/extensión, priorización por riesgo técnico y valor de negocio), lenguaje ubicuo y validación frente a normativas RUP / `idsw1`. |
 | *[Integrante 3]* | *[Herramienta]* | *[Fechas]* | *[Uso principal]* |
 
 ---
@@ -50,24 +50,24 @@ Este documento recoge de forma transparente el uso de herramientas de Inteligenc
 
 ---
 
-### 2.2. *[Nombre del Integrante 2]* (`[usuario-github]`)
+### 2.2. Nicolás Navas Suasnavas (`Dvgf8` / `ElNavas-8`)
 
-* **Herramienta y enlace a la conversación completa:** *[Herramienta y URL pública compartida de la conversación]*
+* **Herramienta y enlace a la conversación completa:** Gemini (conversaciones y memoria de trabajo en ingeniería del software; no se adjunta URL pública de chat; los hashes exactos de commits en el repositorio no están verificados aquí y deben completarse desde el historial de Git).
 * **Modelo del Dominio:**
-  * *Para qué se usó:* *[Completar]*
-  * *Qué se aceptó:* *[Completar]*
-  * *Qué se rechazó y por qué:* *[Completar]*
+  * *Para qué se usó:* Iterar y auditar artefactos en PlantUML (`.puml`), incluyendo modelo del dominio, diagramas de clases, objetos y estados, cuidando el lenguaje ubicuo y la coherencia técnica.
+  * *Qué se aceptó:* Refinamientos de estructura UML, coherencia de términos con el dominio y revisiones tipo auditoría según criterios RUP y normativas de `idsw1`.
+  * *Qué se rechazó y por qué:* Propuestas demasiado genéricas o desconectadas de las reglas reales del problema y del criterio del equipo.
 * **Casos de Uso:**
-  * *Para qué se usó:* *[Completar]*
-  * *Qué se aceptó:* *[Completar]*
-  * *Qué se rechazó y por qué:* *[Completar]*
+  * *Para qué se usó:* Trabajar en actividades de casos de uso: identificación de actores y casos de uso, estructuración mediante relaciones de inclusión y extensión, detallado y priorización considerando riesgo técnico y valor de negocio.
+  * *Qué se aceptó:* Organización clara de relaciones entre casos de uso y criterios explícitos de priorización para justificar decisiones frente al equipo y la evaluación.
+  * *Qué se rechazó y por qué:* Enfoques automáticos o superficiales que no reflejaban el riesgo técnico real ni las prioridades acordadas.
 * **Documentación:**
-  * *Para qué se usó:* *[Completar]*
-  * *Qué se aceptó / rechazó:* *[Completar]*
+  * *Para qué se usó:* Mantener registro técnico y criterios de revisión de los artefactos de ingeniería del software alineados con RUP y `idsw1`.
+  * *Qué se aceptó / rechazó:* Se aceptó la sistematización de criterios y observaciones técnicas; se descartó cualquier redacción que sonara a relleno sin respaldo en el modelo o en las decisiones del equipo.
 * **Validación y errores detectados de la IA:**
-  * *Validación:* *[Completar]*
-  * *Errores detectados:* *[Completar]*
-* **Commits afectados:** *[Enlaces a commits en `https://github.com/Angelo2272/26-27-IdSw1-SDR/commit/<hash>`]*
+  * *Validación:* Revisión crítica de cada propuesta frente a las normas RUP / `idsw1`, el modelo del dominio y el acuerdo del equipo.
+  * *Errores detectados:* Tendencia a adelantarse a conclusiones o asumir detalles no confirmados cuando falta contexto específico, requiriendo verificación directa contra los artefactos reales y el repositorio.
+* **Commits afectados:** *[Por confirmar y enlazar desde el historial de Git de `https://github.com/Angelo2272/26-27-IdSw1-SDR`]*
 
 ---
 
@@ -80,9 +80,12 @@ Este documento recoge de forma transparente el uso de herramientas de Inteligenc
 ## 3. Reflexión honesta del equipo
 
 * **¿La IA ayudó o entorpeció?**
-  * **Ayudó** en tareas repetitivas, técnicas y de verificación: depurar sintaxis PlantUML, mantener consistentes los enlaces y badges de los distintos `README.md`, contrastar listas de priorización entre compañeros y detectar incoherencias de nombres entre artefactos.
-  * **Entorpeció** cuando se le pedían decisiones de alcance o de negocio sin contexto completo (tendía a rellenar con estándares genéricos ajenos a la OTRI) o cuando trabajaba sobre suposiciones de archivos que habían cambiado en otras ramas del equipo.
+  * **Ayudó** en tareas repetitivas, técnicas y de verificación: depurar sintaxis PlantUML, mantener consistentes los enlaces y badges de los distintos `README.md`, contrastar listas de priorización entre compañeros, auditar artefactos frente a pautas RUP / `idsw1` y detectar incoherencias de nombres entre artefactos.
+  * **Entorpeció** cuando se le pedían decisiones de alcance o de negocio sin contexto completo (tendía a rellenar con estándares genéricos ajenos a la OTRI), cuando se adelantaba a conclusiones sin datos suficientes o cuando trabajaba sobre suposiciones de archivos que habían cambiado en otras ramas del equipo.
 * **¿Qué no puede hacer la IA en el requisitado?**
   * No puede entrevistar al cliente ni captar matices, restricciones institucionales o prioridades reales de la OTRI (UNEATLANTICO).
   * No puede validar si un requisito es fiel a la realidad del negocio ni sustituir el criterio del equipo para decidir qué entra en el sistema y con qué prioridad.
   * *[Espacio para añadir matices o conclusiones de los demás integrantes del equipo]*.
+```[cite: 1]
+
+Si quieres que luego revisemos tu borrador de diagramas o casos de uso del repositorio con lupa según las normas de `idsw1` y RUP, dime y lo vamos puliendo.
