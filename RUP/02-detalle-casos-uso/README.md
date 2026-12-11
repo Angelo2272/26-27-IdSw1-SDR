@@ -25,5 +25,7 @@ Cada caso de uso detallado sigue la política de espejo del repositorio:
 | :--- | :--- | :---: | :---: | :---: |
 | **`abrirConvocatorias()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirConvocatorias/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirConvocatorias/README.md) |
 | **`abrirConvocatoria()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirConvocatoria/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirConvocatoria/README.md) |
+| **`abrirProyectos()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyectos/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyectos/README.md) |
+| **`abrirProyecto()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyecto/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyecto/README.md) |
 
 </div>
