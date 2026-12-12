@@ -1,0 +1,38 @@
+@startuml abrirPropuesta
+
+skinparam linetype polyline
+
+state PROPUESTAS_ABIERTO
+state TRABAJO_PERSONA_ABIERTO
+state PROPUESTA_ABIERTO
+
+PROPUESTAS_ABIERTO -[#green]-> abrirPropuesta
+note on link
+<b>Administrador</b> solicita abrir propuesta
+end note
+
+TRABAJO_PERSONA_ABIERTO -[#green]-> abrirPropuesta
+
+state abrirPropuesta as "abrirPropuesta()" {
+
+    state " " as MostrandoDetalle
+
+    [*] -[#green]-> MostrandoDetalle
+    MostrandoDetalle -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta datos de la propuesta
+    • Permite solicitar editar propuesta
+    • Permite solicitar asignar persona
+    • Permite solicitar desasignar persona
+    • Permite solicitar descartar propuesta
+    • Permite solicitar rechazar propuesta
+    • Permite solicitar entregar propuesta
+    • Permite solicitar eliminar propuesta
+    • Permite solicitar conceder propuesta
+    • Permite solicitar abrir propuestas
+    end note
+}
+
+abrirPropuesta -[#green]-> PROPUESTA_ABIERTO
+
+@enduml
