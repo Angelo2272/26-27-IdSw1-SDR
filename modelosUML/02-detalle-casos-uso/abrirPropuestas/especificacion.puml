@@ -1,0 +1,32 @@
+@startuml abrirPropuestas
+
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+state PROPUESTA_ABIERTO
+state PROPUESTAS_ABIERTO
+
+SISTEMA_DISPONIBLE -[#green]-> abrirPropuestas
+note on link
+<b>Administrador</b> solicita abrir propuestas
+end note
+
+PROPUESTA_ABIERTO -[#green]-> abrirPropuestas
+
+state abrirPropuestas as "abrirPropuestas()" {
+
+    state " " as MostrandoLista
+
+    [*] -[#green]-> MostrandoLista
+    MostrandoLista -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta listado de propuestas
+    • Permite solicitar abrir propuesta
+    • Permite solicitar crear propuesta
+    • Permite solicitar eliminar propuesta    
+    end note
+}
+
+abrirPropuestas -[#green]-> PROPUESTAS_ABIERTO
+
+@enduml
