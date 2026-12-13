@@ -3,12 +3,15 @@
 skinparam linetype polyline
 
 state SISTEMA_DISPONIBLE
+state PERSONA_ABIERTO
 state PERSONAS_ABIERTO
 
 SISTEMA_DISPONIBLE -[#green]-> abrirPersonas
 note on link
 <b>Administrador</b> solicita abrir personas
 end note
+
+PERSONA_ABIERTO -[#green]-> abrirPersonas
 
 state abrirPersonas as "abrirPersonas()" {
 
@@ -20,6 +23,8 @@ state abrirPersonas as "abrirPersonas()" {
     <b>Sistema</b> presenta el listado de personas
     • Permite solicitar abrir persona
     • Permite solicitar crear persona
+    • Permite solicitar eliminar persona
+    • Permite solicitar completar gestión
     end note
 }
 
