@@ -36,5 +36,5 @@
 
 Permite al `Administrador` consultar el listado general de convocatorias registradas en el sistema.
 
-* **Precondición:** El `Administrador` se encuentra autenticado en `SISTEMA_DISPONIBLE` o consultando un detalle en `CONVOCATORIA_ABIERTO`.
-* **Postcondición:** El sistema transiciona a `CONVOCATORIAS_ABIERTO` mostrando las convocatorias existentes (o el aviso de listado vacío), o retorna al estado de origen ante un fallo de carga.
+* **Precondición:** El `Administrador` se encuentra autenticado en `SISTEMA_DISPONIBLE` o consultando el detalle de una convocatoria en `CONVOCATORIA_ABIERTO`.
+* **Postcondición:** El sistema transiciona a `CONVOCATORIAS_ABIERTO` mostrando las convocatorias existentes y habilitando la apertura de detalle, creación, eliminación o finalización de la gestión.

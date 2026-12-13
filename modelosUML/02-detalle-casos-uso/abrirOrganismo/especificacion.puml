@@ -1,0 +1,34 @@
+@startuml abrirOrganismo
+
+skinparam linetype polyline
+
+state ORGANISMOS_ABIERTO
+state ORGANISMO_INFORME_ABIERTO
+state ORGANISMO_ABIERTO
+
+ORGANISMOS_ABIERTO -[#green]-> abrirOrganismo
+note on link
+<b>Administrador</b> solicita abrir organismo
+end note
+
+ORGANISMO_INFORME_ABIERTO -[#green]-> abrirOrganismo
+
+state abrirOrganismo as "abrirOrganismo()" {
+
+    state " " as MostrandoDetalle
+
+    [*] -[#green]-> MostrandoDetalle
+    MostrandoDetalle -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta datos del organismo
+    • Permite solicitar editar organismo
+    • Permite solicitar eliminar organismo
+    • Permite solicitar asignar informe
+    • Permite solicitar desasignar informe
+    • Permite solicitar abrir organismos
+    end note
+}
+
+abrirOrganismo -[#green]-> ORGANISMO_ABIERTO
+
+@enduml
