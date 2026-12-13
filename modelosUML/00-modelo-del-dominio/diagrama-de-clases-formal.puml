@@ -7,7 +7,6 @@ skinparam linetype polyline
 class Convocatoria {
   codigoResolucion
   nombre
-  promotor
   ambito
   año
   fechaConcesion
@@ -46,6 +45,7 @@ class EntidadFinanciera {
 
 class OrganismoExterno {
   nombre
+  siglas
 }
 
 class OrganismoInstitucional {
@@ -65,6 +65,7 @@ class Informe {
 
 class Investigador {
   rol
+  ORCID
 }
 
 class Auditor
