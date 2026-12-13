@@ -1,0 +1,35 @@
+@startuml abrirInforme
+
+skinparam linetype polyline
+
+state INFORMES_ABIERTO
+state INFORME_ABIERTO
+
+INFORMES_ABIERTO -[#green]-> abrirInforme
+note on link
+<b>Administrador</b> solicita abrir informe
+end note
+
+state abrirInforme as "abrirInforme()" {
+
+    state " " as MostrandoDetalle
+
+    [*] -[#green]-> MostrandoDetalle
+
+    MostrandoDetalle -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta datos del informe
+    • ID y nombre del informe
+    • Datos asociados al informe
+    • Permite solicitar editar informe
+    • Permite solicitar eliminar informe
+    • Permite solicitar descargar informe
+    • Permite solicitar asignar a organismo
+    • Permite solicitar desasignar de organismo
+    • Permite solicitar abrir informes
+    end note
+}
+
+abrirInforme -[#green]-> INFORME_ABIERTO
+
+@enduml
