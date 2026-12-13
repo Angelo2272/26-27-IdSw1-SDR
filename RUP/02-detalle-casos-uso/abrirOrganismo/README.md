@@ -34,7 +34,7 @@
 
 ## 3. Notas y Contrato
 
-Permite al `Administrador` consultar el detalle de un organismo externo seleccionado desde el listado.
+Permite al `Administrador` consultar el detalle de un organismo externo seleccionado desde el listado general o volver a su vista tras gestionar la asignación de informes.
 
-* **Precondición:** El `Administrador` se encuentra en `ORGANISMOS_ABIERTO`.
-* **Postcondición:** El sistema transiciona a `ORGANISMO_ABIERTO` presentando los datos definidos para `OrganismoExterno` (`EntidadFinanciera` / `OrganismoInstitucional`) en el Modelo del Dominio.
+* **Precondición:** El `Administrador` se encuentra en `ORGANISMOS_ABIERTO` o gestionando la asignación de informes del organismo en `ORGANISMO_INFORME_ABIERTO`.
+* **Postcondición:** El sistema transiciona a `ORGANISMO_ABIERTO` presentando los datos definidos para `OrganismoExterno` (`EntidadFinanciera` / `OrganismoInstitucional`) en el Modelo del Dominio y habilitando su edición, eliminación, asignación/desasignación de informes o el retorno al listado de organismos.
