@@ -3,12 +3,15 @@
 skinparam linetype polyline
 
 state INFORMES_ABIERTO
+state INFORME_ORGANISMO_ABIERTO
 state INFORME_ABIERTO
 
 INFORMES_ABIERTO -[#green]-> abrirInforme
 note on link
 <b>Administrador</b> solicita abrir informe
 end note
+
+INFORME_ORGANISMO_ABIERTO -[#green]-> abrirInforme
 
 state abrirInforme as "abrirInforme()" {
 
