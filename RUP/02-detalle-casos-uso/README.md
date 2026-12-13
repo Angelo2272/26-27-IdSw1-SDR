@@ -25,10 +25,14 @@ Cada caso de uso detallado sigue la política de espejo del repositorio:
 | :--- | :--- | :---: | :---: | :---: |
 | **`abrirConvocatorias()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirConvocatorias/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirConvocatorias/README.md) |
 | **`abrirConvocatoria()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirConvocatoria/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirConvocatoria/README.md) |
+| **`abrirInformes()`** | Filtrado e Informes | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirInformes/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirInformes/README.md) |
+| **`abrirInforme()`** | Filtrado e Informes | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirInforme/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirInforme/README.md) |
 | **`abrirOrganismos()`** | Filtrado e Informes | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirOrganismos/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirOrganismos/README.md) |
 | **`abrirOrganismo()`** | Filtrado e Informes | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirOrganismo/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirOrganismo/README.md) |
 | **`abrirPersonas()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPersonas/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPersonas/README.md) |
 | **`abrirPersona()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPersona/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPersona/README.md) |
+| **`abrirPropuestas()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPropuestas/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPropuestas/README.md) |
+| **`abrirPropuesta()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPropuesta/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPropuesta/README.md) |
 | **`abrirProyectos()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyectos/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyectos/README.md) |
 | **`abrirProyecto()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyecto/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyecto/README.md) |
 
