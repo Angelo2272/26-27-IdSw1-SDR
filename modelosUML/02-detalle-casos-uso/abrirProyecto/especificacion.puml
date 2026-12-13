@@ -1,0 +1,35 @@
+@startuml abrirProyecto
+
+skinparam linetype polyline
+
+state PROYECTOS_ABIERTO
+state TRABAJO_PERSONA_ABIERTO
+state PROYECTO_ABIERTO
+
+PROYECTOS_ABIERTO -[#green]-> abrirProyecto
+note on link
+<b>Administrador</b> solicita abrir proyecto
+end note
+
+TRABAJO_PERSONA_ABIERTO -[#green]-> abrirProyecto
+
+state abrirProyecto as "abrirProyecto()" {
+
+    state " " as MostrandoDetalle
+
+    [*] -[#green]-> MostrandoDetalle
+    MostrandoDetalle -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta datos del proyecto
+    • Permite solicitar editar proyecto
+    • Permite solicitar eliminar proyecto
+    • Permite solicitar finalizar proyecto
+    • Permite solicitar asignar persona
+    • Permite solicitar desasignar persona
+    • Permite solicitar abrir proyectos
+    end note
+}
+
+abrirProyecto -[#green]-> PROYECTO_ABIERTO
+
+@enduml

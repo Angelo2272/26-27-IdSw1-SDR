@@ -67,8 +67,6 @@ class Investigador {
   rol
 }
 
-class Auditor
-
 class Proyecto {
   codigo
   titulo
@@ -97,7 +95,6 @@ class Personal {
 
 Personal <|-d- GestorDePropuesta
 Personal <|-d- GestorDeProyecto
-Personal <|-d- Auditor
 Personal <|-d- Investigador
 
 Propuesta "0..*" -u- "1" GestorDePropuesta : expone <
@@ -109,10 +106,9 @@ OrganismoExterno <|-- OrganismoInstitucional
 EntidadFinanciera "1" *-- "1..*" Convocatoria : abre
 Propuesta "1" --> "0..1" Proyecto : se convierte
 Convocatoria "1" o-- "0..*" Propuesta : recibe
-Proyecto "0..*" <.u. "0..*" Auditor : revisa
 EntidadFinanciera "1..*" -d- "0..*" Proyecto : financia >
 
-Propuesta "0..*" -u- "1..*" Investigador : presenta y coordina <
+Propuesta "0..*" -u- "1..*" Investigador : presenta <
 Proyecto "0..*" -u- "1..*" Investigador : ejecuta <
 
 OrganismoExterno "1" -d- "0..*" Informe : solicita >

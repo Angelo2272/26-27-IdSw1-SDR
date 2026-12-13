@@ -29,5 +29,7 @@ Cada caso de uso detallado sigue la política de espejo del repositorio:
 | **`abrirOrganismo()`** | Filtrado e Informes | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirOrganismo/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirOrganismo/README.md) |
 | **`abrirPersonas()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPersonas/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPersonas/README.md) |
 | **`abrirPersona()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPersona/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPersona/README.md) |
+| **`abrirProyectos()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyectos/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyectos/README.md) |
+| **`abrirProyecto()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyecto/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyecto/README.md) |
 
 </div>
