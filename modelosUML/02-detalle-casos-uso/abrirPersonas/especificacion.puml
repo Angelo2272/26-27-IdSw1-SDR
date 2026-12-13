@@ -1,0 +1,28 @@
+@startuml abrirPersonas
+
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+state PERSONAS_ABIERTO
+
+SISTEMA_DISPONIBLE -[#green]-> abrirPersonas
+note on link
+<b>Administrador</b> solicita abrir personas
+end note
+
+state abrirPersonas as "abrirPersonas()" {
+
+    state " " as MostrandoLista
+
+    [*] -[#green]-> MostrandoLista
+    MostrandoLista -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta el listado de personas
+    • Permite solicitar abrir persona
+    • Permite solicitar crear persona
+    end note
+}
+
+abrirPersonas -[#green]-> PERSONAS_ABIERTO
+
+@enduml
