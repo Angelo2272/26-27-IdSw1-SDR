@@ -37,4 +37,4 @@
 Permite al `Administrador` consultar el listado general de organismos externos registrados en el sistema.
 
 * **Precondición:** El `Administrador` se encuentra autenticado en `SISTEMA_DISPONIBLE` o consultando el detalle de un organismo en `ORGANISMO_ABIERTO`.
-* **Postcondición:** El sistema transiciona a `ORGANISMOS_ABIERTO` mostrando los organismos existentes y permitiendo solicitar la apertura de un organismo o la creación de uno nuevo.
+* **Postcondición:** El sistema transiciona a `ORGANISMOS_ABIERTO` mostrando los organismos existentes y habilitando la apertura de detalle, creación, eliminación o finalización de la gestión.
