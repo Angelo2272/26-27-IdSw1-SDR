@@ -43,7 +43,7 @@
 
 ## 2. Diagrama de Objetos
 
-Instanciación concreta del modelo del dominio que ejemplifica la operativa real de la OTRI a partir del registro de convocatorias y propuestas (caso real basado en SODERCAN y el proyecto *Proteína Circular - PROCI*). Muestra cómo interactúan las instancias de entidades, el personal asignado (gestores, investigadores y auditores) y los informes emitidos y solicitados.
+Instanciación concreta del modelo del dominio que ejemplifica la operativa real de la OTRI a partir del registro de convocatorias y propuestas (caso real basado en SODERCAN y el proyecto *Proteína Circular - PROCI*). Muestra cómo interactúan las instancias de entidades, el personal asignado (gestores e investigadores) y los informes emitidos y solicitados.
 
 <div align="center">
 
@@ -106,7 +106,7 @@ Instanciación concreta del modelo del dominio que ejemplifica la operativa real
 | **`EntidadFinanciera`** | Organismo externo que oferta fondos públicos o privados y evalúa las propuestas. |
 | **`OrganismoExterno`** | Ente colectivo externo a la universidad (financiador o evaluador) que interactúa con la OTRI. |
 | **`OrganismoInstitucional`** | Organismo público de acreditación y estadística (ANECA, INE, etc.) que solicita informes. |
-| **`Personal`** | Censo de empleados de la universidad (PDI y PAS) que desempeñan roles de investigación, gestión o auditoría. |
+| **`Personal`** | Censo de empleados de la universidad (PDI y PAS) que desempeñan roles de investigación o gestión. |
 | **`Investigador`** | Personal docente e investigador (PDI) que formaliza la postulación científica y ejecuta los proyectos concedidos. |
 | **`Informe`** | Documento estructurado emitido por la OTRI para justificaciones, auditorías o estadísticas. |
 

@@ -10,7 +10,6 @@ object "convocatoria1 : Convocatoria" as convocatoria {
   nombre = "Convocatoria de fomento de la economía circular"
   ambito = "Regional"
   año = 2026
-  fechaConcesion = "15/12/2026"
   fechaLimite = "10/08/2026"
 }
 
