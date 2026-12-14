@@ -1,13 +1,13 @@
 @startuml
 left to right direction
 object "entidad1 : EntidadFinanciera" as entidad {
-  nombre = "SODERCAN"
+  nombre = "Sociedad para el Desarrollo Regional de Cantabria"
+  siglas = "SODERCAN"
 }
 
 object "convocatoria1 : Convocatoria" as convocatoria {
   codigoResolucion = "SOD/EC/20/26"
   nombre = "Convocatoria de fomento de la economía circular"
-  promotor = "SODERCAN, S.A."
   ambito = "Regional"
   año = 2026
   fechaConcesion = "15/12/2026"
@@ -80,10 +80,12 @@ object "investigador1 : Investigador" as investigador {
   fechaDeNacimiento = "18/09/1982"
   estado = "Activo"
   rol = "Investigadora principal"
+  ORCID = "0000-0002-1825-0097"
 }
 
 object "institucion1 : OrganismoInstitucional" as institucion {
   nombre = "Departamento de Calidad"
+  siglas = "DC"
 }
 
 object "informe1 : Informe" as informe1 {
