@@ -23,6 +23,8 @@ state abrirConvocatorias as "abrirConvocatorias()" {
     <b>Sistema</b> presenta listado de convocatorias
     • Permite solicitar abrir convocatoria
     • Permite solicitar crear convocatoria
+    • Permite solicitar eliminar convocatoria
+    • Permite solicitar completar gestión
     end note
 }
 

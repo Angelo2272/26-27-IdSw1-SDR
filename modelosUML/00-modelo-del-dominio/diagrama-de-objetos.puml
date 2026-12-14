@@ -83,15 +83,6 @@ object "investigador1 : Investigador" as investigador {
   ORCID = "0000-0002-1825-0097"
 }
 
-object "auditor1 : Auditor" as auditor {
-  nombre = "Javier"
-  apellidos = "López Sánchez"
-  correo = "javier.lopez@universidad.es"
-  genero = "Masculino"
-  fechaDeNacimiento = "04/11/1975"
-  estado = "Activo"
-}
-
 object "institucion1 : OrganismoInstitucional" as institucion {
   nombre = "Departamento de Calidad"
   siglas = "DC"
@@ -132,8 +123,6 @@ proyecto -- gestorProy : coordina
 
 propuesta -- investigador : presenta y coordina
 proyecto -- investigador : ejecuta
-
-proyecto -- auditor : revisa
 
 institucion -- informe1 : solicita
 entidad -- informe2 : solicita

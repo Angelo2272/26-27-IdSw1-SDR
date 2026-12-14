@@ -9,7 +9,6 @@ class Convocatoria {
   nombre
   ambito
   año
-  fechaConcesion
   fechaLimite
 }
 

@@ -1,0 +1,33 @@
+@startuml abrirOrganismos
+
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+state ORGANISMO_ABIERTO
+state ORGANISMOS_ABIERTO
+
+SISTEMA_DISPONIBLE -[#green]-> abrirOrganismos
+note on link
+<b>Administrador</b> solicita abrir organismos
+end note
+
+ORGANISMO_ABIERTO -[#green]-> abrirOrganismos
+
+state abrirOrganismos as "abrirOrganismos()" {
+
+    state " " as MostrandoLista
+
+    [*] -[#green]-> MostrandoLista
+    MostrandoLista -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta listado de organismos
+    • Permite solicitar abrir organismo
+    • Permite solicitar crear organismo
+    • Permite solicitar eliminar organismo
+    • Permite solicitar completar gestión
+    end note
+}
+
+abrirOrganismos -[#green]-> ORGANISMOS_ABIERTO
+
+@enduml

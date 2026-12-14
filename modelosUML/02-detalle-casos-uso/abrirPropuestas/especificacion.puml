@@ -23,7 +23,8 @@ state abrirPropuestas as "abrirPropuestas()" {
     <b>Sistema</b> presenta listado de propuestas
     • Permite solicitar abrir propuesta
     • Permite solicitar crear propuesta
-    • Permite solicitar eliminar propuesta    
+    • Permite solicitar eliminar propuesta
+    • Permite solicitar completar gestión
     end note
 }
 

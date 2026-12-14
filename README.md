@@ -51,6 +51,7 @@ Describe las interacciones de los actores con el sistema y los requisitos funcio
 Apuntes oficiales, acuerdos de alcance y registros de campo de las reuniones con el cliente.
 
 * **[Minuta Sesión 01 (2026-10-29)](/documentos/sesiones/sesion01.md):** Requisitos, reglas de negocio y problemáticas levantadas.
+* **[Minuta Sesión 02 (2026-12-10)](/documentos/sesiones/sesion02.md):** Validación de artefactos, refinamiento del dominio y requisitos de informes y filtrado.
 
 ---
 

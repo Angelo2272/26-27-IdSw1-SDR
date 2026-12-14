@@ -18,6 +18,7 @@ Registro cronológico de las reuniones de toma de requisitos mantenidas con el c
 | Sesión | Fecha | Cliente / Interlocutor | Objetivo de la Reunión | Evidencias Asociadas | Minuta Oficial |
 | :---: | :---: | :--- | :--- | :--- | :---: |
 | **Sesión 01** | 2026-10-29 | Mar Pacheco (OTRI) | Comprensión del dominio, problemática de la gestión actual en Excel, reglas de negocio y ciclo de vida de propuestas y proyectos. | • [Registro Propuestas/Proyectos (CSV)](/evidencias/sesion01/registro-propuestas-proyectos.csv)<br>• [Registro Propuestas/Proyectos (XLSX)](/evidencias/sesion01/registro-propuestas-proyectos.xlsx)<br>• [Esquema Dpto. Proyectos (PNG)](/evidencias/sesion01/esquema_dpto_proyectos.png) | [📄 Ver Minuta](sesion01.md) |
+| **Sesión 02** | 2026-12-10 | Mar Pacheco (OTRI) | Validación del enfoque y artefactos desarrollados, refinamiento del dominio (organismos, personal, estados) y requisitos de informes y filtrado. | • [Grabación de la sesión (Drive)](https://drive.google.com/file/d/1aYs55ygbmBaK7zf-FjAKyzBrWatU1iBw/view?usp=sharing) | [📄 Ver Minuta](sesion02.md) |
 
 </div>
 
