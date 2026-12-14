@@ -7,14 +7,14 @@
 
 <div align="center">
 
-[![](https://img.shields.io/badge/-Inicio-24292e?style=for-the-badge&logo=github&logoColor=white)](/README.md)
 [![](https://img.shields.io/badge/-Modelo_del_Dominio-24292e?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](/RUP/00-modelo-del-dominio/README.md)
-[![](https://img.shields.io/badge/-Diagrama_de_Contexto-24292e?style=for-the-badge&logo=thealgorithms&logoColor=white)](/RUP/01-actores-casos-uso/README.md#diagrama-de-contexto)
 [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=for-the-badge&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md)
+[![](https://img.shields.io/badge/-Diagrama_de_Contexto-24292e?style=for-the-badge&logo=thealgorithms&logoColor=white)](/RUP/01-actores-casos-uso/README.md#diagrama-de-contexto)
+[![](https://img.shields.io/badge/-Priorización-24292e?style=for-the-badge&logo=ticktick&logoColor=white)](/RUP/01-actores-casos-uso/priorizacion.md)
 [![](https://img.shields.io/badge/-Detalle_Casos_de_Uso-24292e?style=for-the-badge&logo=readthedocs&logoColor=white)](/RUP/02-detalle-casos-uso/README.md)
+
 [![](https://img.shields.io/badge/-Sesiones-24292e?style=for-the-badge&logo=googlemeet&logoColor=white)](/documentos/sesiones/README.md)
 [![](https://img.shields.io/badge/-Evidencias-24292e?style=for-the-badge&logo=googlesheets&logoColor=white)](/evidencias/sesion01/)
-[![](https://img.shields.io/badge/-Priorización-24292e?style=for-the-badge&logo=ticktick&logoColor=white)](/RUP/01-actores-casos-uso/priorizacion.md)
 [![](https://img.shields.io/badge/-Uso_de_IA-24292e?style=for-the-badge&logo=probot&logoColor=white)](/AI-uso.md)
 
 </div>
