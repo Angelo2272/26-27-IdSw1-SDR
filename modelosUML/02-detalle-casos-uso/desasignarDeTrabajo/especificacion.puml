@@ -1,0 +1,92 @@
+@startuml desasignarDeTrabajo
+
+skinparam linetype polyline
+
+state PERSONA_ABIERTO
+state PERSONA_TRABAJO_ABIERTO
+state PERSONA_ABIERTO_SALIDA as "PERSONA_ABIERTO"
+state PERSONA_TRABAJO_ABIERTO_SALIDA as "PERSONA_TRABAJO_ABIERTO"
+
+PERSONA_ABIERTO -[#green]-> desasignarDeTrabajo
+note on link
+<b>Administrador</b> solicita desasignar persona de trabajo
+end note
+
+PERSONA_TRABAJO_ABIERTO -[#green]-> desasignarDeTrabajo
+
+state desasignarDeTrabajo as "desasignarDeTrabajo()" {
+
+    state cTieneTrabajos <<choice>>
+    state " " as SolicitandoTrabajoAsignado
+    state cDesasignacion <<choice>>
+
+    [*] -[#green]-> cTieneTrabajos
+    note on link
+    <b>Sistema</b> presenta los trabajos actualmente asignados a la persona
+    end note
+
+    cTieneTrabajos -[#green]-> SolicitandoTrabajoAsignado
+    note on link
+    [persona tiene al menos un trabajo asignado]
+    <b>Sistema</b> permite introducir trabajo asignado
+    <b>Sistema</b> permite solicitar confirmar desasignación
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    cTieneTrabajos -[#red]-> [*]
+    note on link
+    [persona sin trabajos asignados]
+    <b>Sistema</b> presenta aviso de que la persona
+    no tiene trabajos asignados
+    end note
+
+    SolicitandoTrabajoAsignado -[#green]-> cDesasignacion
+    note on link
+    <b>Administrador</b> introduce trabajo asignado
+    <b>Administrador</b> solicita confirmar desasignación
+    end note
+
+    SolicitandoTrabajoAsignado -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta la vista anterior sin cambios
+    end note
+
+    cDesasignacion -[#green]-> [*]
+    note on link
+    [trabajo introducido válido y conserva los responsables
+    mínimos requeridos]
+    <b>Sistema</b> presenta los trabajos de la persona actualizados
+    tras la desasignación
+    end note
+
+    cDesasignacion -[#red]-> [*]
+    note on link
+    [trabajo no introducido o quedaría sin responsable
+    mínimo requerido]
+    <b>Sistema</b> presenta aviso de que el trabajo debe mantener
+    al menos un responsable asignado
+    end note
+}
+
+desasignarDeTrabajo -[#green]-> PERSONA_ABIERTO_SALIDA
+note on link
+[desde detalle] persona desasignada del trabajo
+end note
+
+desasignarDeTrabajo -[#red]-> PERSONA_ABIERTO_SALIDA
+note on link
+[desde detalle] cancelada o no permitida, sin cambios
+end note
+
+desasignarDeTrabajo -[#green]-> PERSONA_TRABAJO_ABIERTO_SALIDA
+note on link
+[desde trabajos] persona desasignada del trabajo
+end note
+
+desasignarDeTrabajo -[#red]-> PERSONA_TRABAJO_ABIERTO_SALIDA
+note on link
+[desde trabajos] cancelada o no permitida, sin cambios
+end note
+
+@enduml
