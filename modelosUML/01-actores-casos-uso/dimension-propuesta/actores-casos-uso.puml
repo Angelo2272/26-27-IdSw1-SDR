@@ -7,69 +7,69 @@ actor UsuarioNoLogueado
 actor Administrador
 
 package "Gestión de Propuestas" {
-  usecase "abrirPropuesta()" as UC_AbrirProp
-  usecase "abrirPropuestas()" as UC_AbrirProps
-  usecase "crearPropuesta()" as UC_CrearProp
-  usecase "editarPropuesta()" as UC_EditarProp
-  usecase "asignarPersona()" as UC_Asignar
-  usecase "desasignarPersona()" as UC_Desasignar
-  usecase "concederPropuesta()" as UC_Conceder
-  usecase "descartarPropuesta()" as UC_Descartar
-  usecase "rechazarPropuesta()" as UC_Rechazar
-  usecase "entregarPropuesta()" as UC_Entregar
-  usecase "eliminarPropuesta()" as UC_Eliminar
+  usecase "abrirPropuesta()" as abrirPropuesta
+  usecase "abrirPropuestas()" as abrirPropuestas
+  usecase "crearPropuesta()" as crearPropuesta
+  usecase "editarPropuesta()" as editarPropuesta
+  usecase "asignarPersona()" as asignarPersona
+  usecase "desasignarPersona()" as desasignarPersona
+  usecase "concederPropuesta()" as concederPropuesta
+  usecase "descartarPropuesta()" as descartarPropuesta
+  usecase "rechazarPropuesta()" as rechazarPropuesta
+  usecase "entregarPropuesta()" as entregarPropuesta
+  usecase "eliminarPropuesta()" as eliminarPropuesta
 }
 
 package "Acceso al Sistema" {
-  usecase "iniciarSesion()" as UC_Iniciar
-  usecase "cerrarSesion()" as UC_Cerrar
+  usecase "iniciarSesion()" as iniciarSesion
+  usecase "cerrarSesion()" as cerrarSesion
 }
 
 package "Gestión de Convocatorias" {
-  usecase "abrirConvocatoria()" as UC_AbrirConv
-  usecase "abrirConvocatorias()" as UC_AbrirConvs
-  usecase "crearConvocatoria()" as UC_CrearConv
-  usecase "editarConvocatoria()" as UC_EditarConv
-  usecase "eliminarConvocatoria()" as UC_EliminarConv
+  usecase "abrirConvocatoria()" as abrirConvocatoria
+  usecase "abrirConvocatorias()" as abrirConvocatorias
+  usecase "crearConvocatoria()" as crearConvocatoria
+  usecase "editarConvocatoria()" as editarConvocatoria
+  usecase "eliminarConvocatoria()" as eliminarConvocatoria
 }
 
 package "Gestión de Persona" {
-  usecase "abrirPersona()" as UC_AbrirPers
-  usecase "abrirPersonas()" as UC_AbrirPerss
-  usecase "crearPersona()" as UC_CrearPers
-  usecase "editarPersona()" as UC_EditarPers
-  usecase "eliminarPersona()" as UC_EliminarPers
-  usecase "asignarATrabajo()" as UC_AsignarTrabajo
-  usecase "desasignarDeTrabajo()" as UC_DesasignarTrabajo
+  usecase "abrirPersona()" as abrirPersona
+  usecase "abrirPersonas()" as abrirPersonas
+  usecase "crearPersona()" as crearPersona
+  usecase "editarPersona()" as editarPersona
+  usecase "eliminarPersona()" as eliminarPersona
+  usecase "asignarATrabajo()" as asignarATrabajo
+  usecase "desasignarDeTrabajo()" as desasignarDeTrabajo
 }
 
-UC_AbrirProp -- Administrador
-UC_AbrirProps -- Administrador
-UC_CrearProp -- Administrador
-UC_EditarProp -- Administrador
-UC_Asignar -- Administrador
-UC_Desasignar -- Administrador
-UC_Conceder -- Administrador
-UC_Descartar -- Administrador
-UC_Rechazar -- Administrador
-UC_Entregar -- Administrador
-UC_Eliminar -- Administrador
+abrirPropuesta -- Administrador
+abrirPropuestas -- Administrador
+crearPropuesta -- Administrador
+editarPropuesta -- Administrador
+asignarPersona -- Administrador
+desasignarPersona -- Administrador
+concederPropuesta -- Administrador
+descartarPropuesta -- Administrador
+rechazarPropuesta -- Administrador
+entregarPropuesta -- Administrador
+eliminarPropuesta -- Administrador
 
-UsuarioNoLogueado -- UC_Iniciar
-Administrador -- UC_Cerrar
+UsuarioNoLogueado -- iniciarSesion
+Administrador -- cerrarSesion
 
-Administrador -- UC_AbrirConv
-Administrador -- UC_AbrirConvs
-Administrador -- UC_CrearConv
-Administrador -- UC_EditarConv
-Administrador -- UC_EliminarConv
+Administrador -- abrirConvocatoria
+Administrador -- abrirConvocatorias
+Administrador -- crearConvocatoria
+Administrador -- editarConvocatoria
+Administrador -- eliminarConvocatoria
 
-Administrador -- UC_AbrirPers
-Administrador -- UC_AbrirPerss
-Administrador -- UC_CrearPers
-Administrador -- UC_EditarPers
-Administrador -- UC_EliminarPers
-Administrador -- UC_AsignarTrabajo
-Administrador -- UC_DesasignarTrabajo
+Administrador -- abrirPersona
+Administrador -- abrirPersonas
+Administrador -- crearPersona
+Administrador -- editarPersona
+Administrador -- eliminarPersona
+Administrador -- asignarATrabajo
+Administrador -- desasignarDeTrabajo
 
 @enduml
