@@ -1,7 +1,7 @@
 @startuml
 scale 600 width
 
-[*] --> ExpresionDeInteres : Registrar interés inicial
+[*] -[#2563EB]-> ExpresionDeInteres : Registrar interés inicial
 
 state "Expresión de interés" as ExpresionDeInteres
 state "En preparación" as EnPreparacion
@@ -12,20 +12,25 @@ state "Rechazado" as Rechazado
 state "Concedido" as Concedido
 state "No aceptado" as NoAceptado
 
-ExpresionDeInteres --> EnPreparacion : Formalizar propuesta
-ExpresionDeInteres --> Descartado : Cancelar interés
-EnPreparacion --> Entregado : Presentar a convocatoria
-Entregado --> EnEvaluacion : Iniciar evaluación
+ExpresionDeInteres -[#2563EB]-> EnPreparacion : Formalizar propuesta
+ExpresionDeInteres -[#2563EB]-> Descartado : Cancelar interés
+EnPreparacion -[#2563EB]-> Entregado : Presentar a convocatoria
+Entregado -[#D97706]-> EnEvaluacion : Iniciar evaluación
 
-EnEvaluacion --> Concedido : Entidad aprueba
-EnEvaluacion --> Rechazado : Entidad deniega
+EnEvaluacion -[#D97706]-> Concedido : Entidad aprueba
+EnEvaluacion -[#D97706]-> Rechazado : Entidad deniega
 
-EnPreparacion --> Descartado : Cancelar antes de entregar
-EnEvaluacion --> NoAceptado : Concesión sin ayuda (Renuncia)
+EnPreparacion -[#2563EB]-> Descartado : Cancelar antes de entregar
+EnEvaluacion -[#2563EB]-> NoAceptado : Concesión sin ayuda (Renuncia)
 
 Concedido --> [*]
 Rechazado --> [*]
 Descartado --> [*]
 NoAceptado --> [*]
+
+legend bottom
+  |<#2563EB>  | OTRI (Interno) |
+  |<#D97706>  | Entidad / Organismo Externo |
+end legend
 
 @enduml

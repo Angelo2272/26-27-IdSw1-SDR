@@ -4,12 +4,17 @@ state "En ejecución" as EnEjecucion
 state "En revisión" as EnRevision
 state "Completado" as Completado
 
-[*] --> EnEjecucion : Propuesta aprobada
+[*] -[#D97706]-> EnEjecucion : Propuesta aprobada
 
-EnEjecucion --> EnRevision : Iniciar revisión
-EnRevision --> EnEjecucion : Solicitar correcciones
-EnRevision --> Completado : Revisión satisfactoria
+EnEjecucion -[#2563EB]-> EnRevision : Iniciar revisión
+EnRevision -[#D97706]-> EnEjecucion : Solicitar correcciones
+EnRevision -[#D97706]-> Completado : Revisión satisfactoria
 
 Completado --> [*]
+
+legend bottom
+  |<#2563EB>  | OTRI (Interno) |
+  |<#D97706>  | Entidad / Organismo Externo |
+end legend
 
 @enduml
