@@ -1,9 +1,5 @@
-@startuml
+@startuml diagrama-de-objetos
 left to right direction
-object "entidad1 : EntidadFinanciera" as entidad {
-  nombre = "Sociedad para el Desarrollo Regional de Cantabria"
-  siglas = "SODERCAN"
-}
 
 object "convocatoria1 : Convocatoria" as convocatoria {
   codigoResolucion = "SOD/EC/20/26"
@@ -40,46 +36,9 @@ object "propuesta1 : Propuesta" as propuesta {
   observaciones = "Propuesta presentada a la convocatoria"
 }
 
-object "proyecto1 : Proyecto" as proyecto {
-  codigo = "2026-022"
-  titulo = "Proteína Circular (PROCI)"
-  fechaInicio = "01/02/2027"
-  fechaFin = "01/02/2028"
-  estado = "En ejecución"
-  presupuestoConcedido = 100000
-  subvencionObtenida = 50000
-  prestamoObtenido = 0
-  actividadesPropias = "Investigación"
-  observaciones = "Proyecto de investigación concedido"
-}
-
-object "gestorProp1 : GestorDePropuesta" as gestorProp {
-  nombre = "Laura"
-  apellidos = "Martínez García"
-  correo = "laura.martinez@universidad.es"
-  genero = "Femenino"
-  fechaDeNacimiento = "12/05/1985"
-  estado = "Activo"
-}
-
-object "gestorProy1 : GestorDeProyecto" as gestorProy {
-  nombre = "Pedro"
-  apellidos = "Fernández López"
-  correo = "pedro.fernandez@universidad.es"
-  genero = "Masculino"
-  fechaDeNacimiento = "20/03/1980"
-  estado = "Activo"
-}
-
-object "investigador1 : Investigador" as investigador {
-  nombre = "Ana"
-  apellidos = "García Pérez"
-  correo = "ana.garcia@universidad.es"
-  genero = "Femenino"
-  fechaDeNacimiento = "18/09/1982"
-  estado = "Activo"
-  rol = "Investigadora principal"
-  ORCID = "0000-0002-1825-0097"
+object "entidad1 : EntidadFinanciera" as entidad {
+  nombre = "Sociedad para el Desarrollo Regional de Cantabria"
+  siglas = "SODERCAN"
 }
 
 object "institucion1 : OrganismoInstitucional" as institucion {
@@ -111,24 +70,63 @@ object "informe2 : Informe" as informe2 {
   contenidoAdicional = "Seguimiento de actividades y resultados"
 }
 
-entidad -- convocatoria : abre
-convocatoria -- propuesta : recibe
+object "investigador1 : Investigador" as investigador {
+  nombre = "Ana"
+  apellidos = "García Pérez"
+  correo = "ana.garcia@universidad.es"
+  genero = "Femenino"
+  fechaDeNacimiento = "18/09/1982"
+  estado = "Activo"
+  rol = "Investigadora principal"
+  ORCID = "0000-0002-1825-0097"
+}
 
-propuesta -- proyecto : se convierte
+object "proyecto1 : Proyecto" as proyecto {
+  codigo = "2026-022"
+  titulo = "Proteína Circular (PROCI)"
+  fechaInicio = "01/02/2027"
+  fechaFin = "01/02/2028"
+  estado = "En ejecución"
+  presupuestoConcedido = 100000
+  subvencionObtenida = 50000
+  prestamoObtenido = 0
+  actividadesPropias = "Investigación"
+  observaciones = "Proyecto de investigación concedido"
+}
+
+object "gestorProy1 : GestorDeProyecto" as gestorProy {
+  nombre = "Pedro"
+  apellidos = "Fernández López"
+  correo = "pedro.fernandez@universidad.es"
+  genero = "Masculino"
+  fechaDeNacimiento = "20/03/1980"
+  estado = "Activo"
+}
+
+object "gestorProp1 : GestorDePropuesta" as gestorProp {
+  nombre = "Laura"
+  apellidos = "Martínez García"
+  correo = "laura.martinez@universidad.es"
+  genero = "Femenino"
+  fechaDeNacimiento = "12/05/1985"
+  estado = "Activo"
+}
+
+entidad -- convocatoria : abre
+propuesta --> proyecto : se convierte
+convocatoria -- propuesta : recibe
 entidad -- proyecto : financia
 
 propuesta -- gestorProp : expone
 proyecto -- gestorProy : coordina
-
-propuesta -- investigador : presenta y coordina
+propuesta -- investigador : presenta
 proyecto -- investigador : ejecuta
 
 institucion -- informe1 : solicita
 entidad -- informe2 : solicita
+informe1 ..> propuesta : refleja datos de
+informe2 ..> propuesta : refleja datos de
+informe1 ..> proyecto : refleja datos de
+informe2 ..> proyecto : refleja datos de
 
-informe1 .. propuesta : refleja datos de
-informe1 .. proyecto : refleja datos de
-
-informe2 .. propuesta : refleja datos de
-informe2 .. proyecto : refleja datos de
 @enduml

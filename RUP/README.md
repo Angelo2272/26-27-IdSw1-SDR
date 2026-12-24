@@ -9,8 +9,6 @@
 
 # Proceso Unificado RUP
 
-Página concentradora de las disciplinas, fases y artefactos del sistema de **Gestión OTRI**, siguiendo el marco metodológico de **Rational Unified Process (RUP)** y los estándares de **Ingeniería del Software (IdSw)**.
-
 ## Información del proceso
 * **Proyecto:** 26-27-IdSw1-SDR · Gestión OTRI
 * **Asignatura:** Ingeniería del Software I · UNEATLANTICO
@@ -25,7 +23,7 @@ Página concentradora de las disciplinas, fases y artefactos del sistema de **Ge
 | Fase / Disciplina | Artefacto Concentrador | Contenido Clave | Estado Actual |
 | :--- | :--- | :--- | :---: |
 | **00 · Modelo del Dominio** | [00-modelo-del-dominio/](/RUP/00-modelo-del-dominio/README.md) | Diagrama de clases del negocio, diagrama de objetos, autómatas de estados y glosario conceptual. | Validado (sujeto a cambios) |
-| **01 · Requisitos** | [01-actores-casos-uso/](/RUP/01-actores-casos-uso/README.md) | Delimitación de actores, catálogo de casos de uso, [priorización](/RUP/01-actores-casos-uso/priorizacion.md), especificación formal y prototipos Salt. | En curso (Actividad 1) |
+| **01 · Requisitos** | [01-actores-casos-uso/](/RUP/01-actores-casos-uso/README.md) | Delimitación de actores, catálogo de casos de uso, [priorización](/RUP/01-actores-casos-uso/priorizacion.md), especificación formal y prototipos Salt. | En curso (Actividad 3: Detallar casos de uso) |
 | **02 · Análisis** | *02-analisis/* | Clases de análisis (*boundary, control, entity*) y diagramas de colaboración. | Planificado |
 | **03 · Diseño** | *03-diseno/* | Arquitectura del software, diagramas de secuencia, diseño de clases y persistencia. | Planificado |
 | **04 · Implementación** | *04-implementacion/* | Construcción de componentes, integración y pruebas de software. | Planificado |
@@ -36,4 +34,54 @@ Página concentradora de las disciplinas, fases y artefactos del sistema de **Ge
 
 ## 2. Trazabilidad de Casos de Uso
 
-*(La matriz de trazabilidad caso por caso se habilitará una vez finalizada la Actividad 1 de Requisitos: «Encontrar actores y casos de uso» y consolidado el catálogo oficial en [01-actores-casos-uso/](/RUP/01-actores-casos-uso/README.md)).*
+Matriz de trazabilidad caso por caso sincronizada con [01-actores-casos-uso/](/RUP/01-actores-casos-uso/README.md), [priorizacion.md](/RUP/01-actores-casos-uso/priorizacion.md) y [02-detalle-casos-uso/](/RUP/02-detalle-casos-uso/README.md).
+
+<div align="center">
+
+| Caso de uso | Actor | Dimensión · Paquete | Prioridad | Especificación | Ficha | Prototipo |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **`iniciarSesion()`** | `UsuarioNoLogueado` | Convocatorias y Propuestas · Acceso al Sistema | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`cerrarSesion()`** | `Administrador` | Convocatorias y Propuestas · Acceso al Sistema | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirConvocatoria/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirConvocatoria/README.md) | *Pendiente* |
+| **`abrirConvocatorias()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirConvocatorias/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirConvocatorias/README.md) | *Pendiente* |
+| **`crearConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`editarConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`eliminarConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Alta | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPropuesta/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPropuesta/README.md) | *Pendiente* |
+| **`abrirPropuestas()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Alta | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPropuestas/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPropuestas/README.md) | *Pendiente* |
+| **`crearPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`editarPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`eliminarPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`asignarPersona()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`desasignarPersona()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`concederPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`descartarPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`rechazarPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`entregarPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirPersona()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Persona | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPersona/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPersona/README.md) | *Pendiente* |
+| **`abrirPersonas()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Persona | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPersonas/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPersonas/README.md) | *Pendiente* |
+| **`crearPersona()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Persona | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`editarPersona()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Persona | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`eliminarPersona()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Persona | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`asignarATrabajo()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Persona | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`desasignarDeTrabajo()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Persona | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirProyecto()`** | `Administrador` | Proyectos · Gestión de Proyectos | Alta | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyecto/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyecto/README.md) | *Pendiente* |
+| **`abrirProyectos()`** | `Administrador` | Proyectos · Gestión de Proyectos | Alta | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyectos/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyectos/README.md) | *Pendiente* |
+| **`editarProyecto()`** | `Administrador` | Proyectos · Gestión de Proyectos | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`eliminarProyecto()`** | `Administrador` | Proyectos · Gestión de Proyectos | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`finalizarProyecto()`** | `Administrador` | Proyectos · Gestión de Proyectos | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirHistorial()`** | `Administrador` | Proyectos · Gestión de Proyectos | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`crearOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirOrganismo/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirOrganismo/README.md) | *Pendiente* |
+| **`abrirOrganismos()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirOrganismos/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirOrganismos/README.md) | *Pendiente* |
+| **`editarOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`eliminarOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirInformes()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirInformes/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirInformes/README.md) | *Pendiente* |
+| **`abrirInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirInforme/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirInforme/README.md) | *Pendiente* |
+| **`generarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`editarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`eliminarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`descargarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`filtrarRegistros()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
+
+</div>

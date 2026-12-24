@@ -10,7 +10,7 @@
 ## Información del artefacto
 * **Proyecto:** 26-27-IdSw1-SDR · Gestión OTRI
 * **Fase RUP:** Inicio (Inception) / Requisitos — Actores y casos de uso
-* **Estado:** En curso (Actividad 1)
+* **Estado:** En curso (Actividad 3: Detallar casos de uso)
 
 ---
 
@@ -34,7 +34,7 @@
 
 <div align="center">
 
-| Diagrama de Contexto |
+| |
 | :---: |
 | ![](/images/01-actores-casos-uso/diagrama-de-contexto.svg) |
 | *Fuente: [diagrama-de-contexto.puml](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml)* |
