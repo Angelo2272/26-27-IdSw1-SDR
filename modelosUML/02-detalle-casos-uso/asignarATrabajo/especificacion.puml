@@ -1,0 +1,100 @@
+@startuml asignarATrabajo
+
+skinparam linetype polyline
+
+state PERSONA_ABIERTO
+state PERSONA_TRABAJO_ABIERTO
+state PERSONA_TRABAJO_ABIERTO_SALIDA as "PERSONA_TRABAJO_ABIERTO"
+state PERSONA_ABIERTO_SALIDA as "PERSONA_ABIERTO"
+
+PERSONA_ABIERTO -[#green]-> asignarATrabajo
+note on link
+<b>Administrador</b> solicita asignar persona a trabajo
+end note
+
+PERSONA_TRABAJO_ABIERTO -[#green]-> asignarATrabajo
+
+state asignarATrabajo as "asignarATrabajo()" {
+
+    state cDisponible <<choice>>
+    state " " as SolicitandoTrabajo
+    state cAsignacion <<choice>>
+
+    [*] -[#green]-> cDisponible
+    note on link
+    <b>Sistema</b> presenta la persona y los trabajos compatibles
+    disponibles según su perfil
+    end note
+
+    cDisponible -[#green]-> SolicitandoTrabajo
+    note on link
+    [persona no desvinculada y existen trabajos
+    compatibles disponibles]
+    <b>Sistema</b> presenta los trabajos disponibles compatibles con el perfil:
+    • Propuestas y Proyectos para Investigador
+    • Propuestas para GestorDePropuesta
+    • Proyectos para GestorDeProyecto
+    <b>Sistema</b> permite introducir trabajo
+    <b>Sistema</b> permite solicitar confirmar asignación
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    cDisponible -[#red]-> [*]
+    note on link
+    [persona en estado Desvinculado]
+    <b>Sistema</b> presenta aviso de que no es posible asignar
+    trabajos a una persona desvinculada
+    end note
+
+    cDisponible -[#red]-> [*]
+    note on link
+    [persona no desvinculada pero sin trabajos
+    compatibles disponibles]
+    <b>Sistema</b> presenta aviso de que no hay trabajos
+    disponibles para asignar
+    end note
+
+    SolicitandoTrabajo -[#green]-> cAsignacion
+    note on link
+    <b>Administrador</b> introduce trabajo
+    <b>Administrador</b> solicita confirmar asignación
+    end note
+
+    SolicitandoTrabajo -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta la vista anterior sin cambios
+    end note
+
+    cAsignacion -[#green]-> [*]
+    note on link
+    [trabajo introducido válido, activo y no asignado previamente]
+    <b>Sistema</b> presenta los trabajos asignados a la persona actualizados
+    • Permite solicitar asignar a trabajo
+    • Permite solicitar desasignar de trabajo
+    • Permite solicitar abrir persona
+    end note
+
+    cAsignacion -[#red]-> [*]
+    note on link
+    [trabajo no introducido, ya asignado o no compatible]
+    <b>Sistema</b> presenta mensaje de asignación no válida
+    end note
+}
+
+asignarATrabajo -[#green]-> PERSONA_TRABAJO_ABIERTO_SALIDA
+note on link
+persona asignada al trabajo
+end note
+
+asignarATrabajo -[#red]-> PERSONA_ABIERTO_SALIDA
+note on link
+[desde detalle] cancelada o no permitida, sin cambios
+end note
+
+asignarATrabajo -[#red]-> PERSONA_TRABAJO_ABIERTO_SALIDA
+note on link
+[desde trabajos] cancelada o no permitida, sin cambios
+end note
+
+@enduml

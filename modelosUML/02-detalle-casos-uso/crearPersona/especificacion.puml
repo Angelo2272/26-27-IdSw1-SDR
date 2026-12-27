@@ -1,0 +1,85 @@
+@startuml crearPersona
+
+skinparam linetype polyline
+
+state PERSONAS_ABIERTO
+state PERSONA_ABIERTO
+state PERSONAS_ABIERTO_SALIDA as "PERSONAS_ABIERTO"
+
+PERSONAS_ABIERTO -[#green]-> crearPersona
+note on link
+<b>Administrador</b> solicita crear persona
+end note
+
+state crearPersona as "crearPersona()" {
+
+    state " " as SolicitandoDatos
+    state cDatos <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> permite introducir nombre, apellidos, correo, género,
+    fecha de nacimiento y estado (por omisión Activo)
+    <b>Sistema</b> permite introducir tipo de persona
+    (Investigador, GestorDePropuesta o GestorDeProyecto)
+    <b>Sistema</b> permite introducir rol y ORCID
+    (si el tipo introducido es Investigador)
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SolicitandoDatos -[#green]-> cDatos
+    note on link
+    <b>Administrador</b> introduce los datos y el tipo de persona
+    (con rol y ORCID si es Investigador)
+    <b>Administrador</b> solicita guardar
+    end note
+
+    SolicitandoDatos -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta el listado de personas sin cambios
+    end note
+
+    cDatos -[#green]-> [*]
+    note on link
+    [datos obligatorios completos, formato válido
+    y correo/ORCID no registrados]
+    <b>Sistema</b> presenta la persona creada con sus datos
+    • Permite solicitar editar persona
+    • Permite solicitar eliminar persona
+    • Permite solicitar asignar a trabajo
+    • Permite solicitar desasignar de trabajo
+    • Permite solicitar abrir personas
+    end note
+
+    cDatos -[#red]-> SolicitandoDatos
+    note on link
+    [dato obligatorio faltante o formato no válido]
+    <b>Sistema</b> presenta mensaje indicando el dato faltante o no válido
+    <b>Sistema</b> permite introducir los datos nuevamente
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    cDatos -[#red]-> SolicitandoDatos
+    note on link
+    [datos con formato válido pero correo u ORCID ya registrado]
+    <b>Sistema</b> presenta mensaje de correo u ORCID duplicado
+    <b>Sistema</b> permite introducir los datos nuevamente
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+}
+
+crearPersona -[#green]-> PERSONA_ABIERTO
+note on link
+persona creada
+end note
+
+crearPersona -[#red]-> PERSONAS_ABIERTO_SALIDA
+note on link
+creación cancelada, sin cambios
+end note
+
+@enduml

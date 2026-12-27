@@ -1,0 +1,85 @@
+@startuml eliminarPersona
+
+skinparam linetype polyline
+
+state PERSONAS_ABIERTO
+state PERSONA_ABIERTO
+state PERSONAS_ABIERTO_SALIDA as "PERSONAS_ABIERTO"
+state PERSONA_ABIERTO_SALIDA as "PERSONA_ABIERTO"
+
+PERSONAS_ABIERTO -[#green]-> eliminarPersona
+note on link
+<b>Administrador</b> solicita eliminar persona
+end note
+
+PERSONA_ABIERTO -[#green]-> eliminarPersona
+
+state eliminarPersona as "eliminarPersona()" {
+
+    state cElegible <<choice>>
+    state " " as ConfirmandoBaja
+
+    [*] -[#green]-> cElegible
+    note on link
+    <b>Sistema</b> presenta los datos y estado actual de la persona seleccionada
+    end note
+
+    cElegible -[#green]-> ConfirmandoBaja
+    note on link
+    [estado distinto de Desvinculado y sin trabajos activos bloqueantes]
+    <b>Sistema</b> presenta aviso de baja lógica
+    (estado Desvinculado conservando historial)
+    <b>Sistema</b> permite solicitar confirmar eliminación
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    cElegible -[#red]-> [*]
+    note on link
+    [persona ya en estado Desvinculado]
+    <b>Sistema</b> presenta aviso de que la persona
+    ya se encuentra desvinculada
+    end note
+
+    cElegible -[#red]-> [*]
+    note on link
+    [estado distinto de Desvinculado pero con
+    trabajos activos bloqueantes]
+    <b>Sistema</b> presenta aviso de trabajos activos asociados
+    que deben reasignarse o desasignarse previamente
+    end note
+
+    ConfirmandoBaja -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta la persona en estado Desvinculado
+    (o el listado de personas actualizado)
+    end note
+
+    ConfirmandoBaja -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta la vista anterior sin cambios
+    end note
+}
+
+eliminarPersona -[#green]-> PERSONAS_ABIERTO_SALIDA
+note on link
+[desde listado] baja lógica aplicada
+end note
+
+eliminarPersona -[#red]-> PERSONAS_ABIERTO_SALIDA
+note on link
+[desde listado] cancelada o no permitida, sin cambios
+end note
+
+eliminarPersona -[#green]-> PERSONA_ABIERTO_SALIDA
+note on link
+[desde detalle] baja lógica aplicada
+end note
+
+eliminarPersona -[#red]-> PERSONA_ABIERTO_SALIDA
+note on link
+[desde detalle] cancelada o no permitida, sin cambios
+end note
+
+@enduml

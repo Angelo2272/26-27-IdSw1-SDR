@@ -23,7 +23,7 @@ class GestorDeProyecto
 
 class GestorDePropuesta
 
-class Personal 
+class Persona
 
 OrganismoExterno <|-- EntidadFinanciera
 OrganismoExterno <|-- OrganismoInstitucional
@@ -33,9 +33,9 @@ Propuesta -- Proyecto: se convierte >
 Convocatoria -- Propuesta: recibe >
 EntidadFinanciera -- Proyecto : financia > 
 
-Personal <|-- Investigador
-Personal <|-- GestorDePropuesta
-Personal <|-- GestorDeProyecto 
+Persona <|-- Investigador
+Persona <|-- GestorDePropuesta
+Persona <|-- GestorDeProyecto
 
 Propuesta -u- GestorDePropuesta : expone <
 Proyecto -u- GestorDeProyecto : coordina < 

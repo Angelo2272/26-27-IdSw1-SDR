@@ -69,4 +69,4 @@ La clasificación completa de prioridades (**Alta**, **Media** y **Baja**) sincr
 | Actor | Tipo | Descripción y Alcance |
 | :--- | :---: | :--- |
 | **`UsuarioNoLogueado`** | Humano (Iniciador) | Usuario que accede a la plataforma sin credenciales activas. Su única acción permitida es `iniciarSesion()`. |
-| **`Administrador`** | Humano (Principal) | Técnico o gestor de la OTRI autenticado. Tiene el control operativo integral sobre convocatorias, propuestas, proyectos, organismos, informes y directorio de personal. |
+| **`Administrador`** | Humano (Principal) | Técnico o gestor de la OTRI autenticado. Tiene el control operativo integral sobre convocatorias, propuestas, proyectos, organismos, informes y directorio de personas. |

@@ -84,7 +84,7 @@ class GestorDeProyecto
 
 class GestorDePropuesta
 
-class Personal {
+class Persona {
   nombre
   apellidos
   correo
@@ -92,6 +92,13 @@ class Personal {
   fechaDeNacimiento 
   estado
 }
+
+Persona <|-d- GestorDePropuesta
+Persona <|-d- GestorDeProyecto
+Persona <|-d- Investigador
+
+Propuesta "0..*" -u- "1" GestorDePropuesta : expone <
+Proyecto "0..*" -u- "1" GestorDeProyecto : coordina <
 
 OrganismoExterno <|-- EntidadFinanciera
 OrganismoExterno <|-- OrganismoInstitucional

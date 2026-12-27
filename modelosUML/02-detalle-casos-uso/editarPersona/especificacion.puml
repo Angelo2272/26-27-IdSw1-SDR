@@ -1,0 +1,79 @@
+@startuml editarPersona
+
+skinparam linetype polyline
+
+state PERSONA_ABIERTO
+state PERSONA_ABIERTO_SALIDA as "PERSONA_ABIERTO"
+
+PERSONA_ABIERTO -[#green]-> editarPersona
+note on link
+<b>Administrador</b> solicita editar persona
+end note
+
+state editarPersona as "editarPersona()" {
+
+    state " " as SolicitandoDatos
+    state cDatos <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta los datos actuales de la persona
+    <b>Sistema</b> permite introducir nombre, apellidos, correo, género,
+    fecha de nacimiento y estado
+    <b>Sistema</b> permite introducir rol y ORCID
+    (si la persona es Investigador)
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SolicitandoDatos -[#green]-> cDatos
+    note on link
+    <b>Administrador</b> introduce los datos modificados
+    (incluyendo rol y ORCID si es Investigador)
+    <b>Administrador</b> solicita guardar
+    end note
+
+    SolicitandoDatos -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta la persona sin cambios
+    end note
+
+    cDatos -[#green]-> [*]
+    note on link
+    [datos obligatorios completos, formato válido
+    y correo/ORCID no duplicados]
+    <b>Sistema</b> presenta la persona con los datos actualizados
+    end note
+
+    cDatos -[#red]-> SolicitandoDatos
+    note on link
+    [dato obligatorio faltante o formato no válido]
+    <b>Sistema</b> presenta mensaje indicando el dato faltante o no válido
+    <b>Sistema</b> permite introducir los datos nuevamente
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    cDatos -[#red]-> SolicitandoDatos
+    note on link
+    [datos con formato válido pero correo u ORCID
+    ya pertenece a otra persona]
+    <b>Sistema</b> presenta mensaje de correo u ORCID duplicado
+    <b>Sistema</b> permite introducir los datos nuevamente
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+}
+
+editarPersona -[#green]-> PERSONA_ABIERTO_SALIDA
+note on link
+datos actualizados
+end note
+
+editarPersona -[#red]-> PERSONA_ABIERTO_SALIDA
+note on link
+edición cancelada, sin cambios
+end note
+
+@enduml
