@@ -13,10 +13,12 @@ end note
 
 state crearPersona as "crearPersona()" {
 
+    state " " as Inicio
     state " " as SolicitandoDatos
     state cDatos <<choice>>
 
-    [*] -[#green]-> SolicitandoDatos
+    [*] -[#green]-> Inicio
+    Inicio -[#green]-> SolicitandoDatos
     note on link
     <b>Sistema</b> permite introducir nombre, apellidos, correo, género,
     fecha de nacimiento y estado (por omisión Activo)
@@ -53,22 +55,16 @@ state crearPersona as "crearPersona()" {
     • Permite solicitar abrir personas
     end note
 
-    cDatos -[#red]-> SolicitandoDatos
+    cDatos -[#red]-> Inicio
     note on link
     [dato obligatorio faltante o formato no válido]
     <b>Sistema</b> presenta mensaje indicando el dato faltante o no válido
-    <b>Sistema</b> permite introducir los datos nuevamente
-    <b>Sistema</b> permite solicitar guardar
-    <b>Sistema</b> permite solicitar cancelar
     end note
 
-    cDatos -[#red]-> SolicitandoDatos
+    cDatos -[#red]-> Inicio
     note on link
-    [datos con formato válido pero correo u ORCID ya registrado]
+    [correo u ORCID ya registrado]
     <b>Sistema</b> presenta mensaje de correo u ORCID duplicado
-    <b>Sistema</b> permite introducir los datos nuevamente
-    <b>Sistema</b> permite solicitar guardar
-    <b>Sistema</b> permite solicitar cancelar
     end note
 }
 

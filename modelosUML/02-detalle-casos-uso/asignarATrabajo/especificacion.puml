@@ -23,14 +23,14 @@ state asignarATrabajo as "asignarATrabajo()" {
     [*] -[#green]-> cDisponible
     note on link
     <b>Sistema</b> presenta la persona y los trabajos compatibles
-    disponibles según su perfil
+    disponibles según su rol
     end note
 
     cDisponible -[#green]-> SolicitandoTrabajo
     note on link
     [persona no desvinculada y existen trabajos
     compatibles disponibles]
-    <b>Sistema</b> presenta los trabajos disponibles compatibles con el perfil:
+    <b>Sistema</b> presenta los trabajos disponibles compatibles con su rol:
     • Propuestas y Proyectos para Investigador
     • Propuestas para GestorDePropuesta
     • Proyectos para GestorDeProyecto

@@ -81,17 +81,7 @@
 
 ### 3.3. Estados del Proyecto
 
-| Entidad | Definición de Negocio |
-| :--- | :--- |
-| **`Propuesta`** | Iniciativa de investigación postulada a una convocatoria pendiente de resolución. |
-| **`Proyecto`** | Propuesta formalmente concedida que cuenta con financiación, cronograma y equipo ejecutor. |
-| **`Convocatoria`** | Marco competitivo (regional, nacional o internacional) abierto por una entidad financiadora. |
-| **`EntidadFinanciera`** | Organismo externo que oferta fondos públicos o privados y evalúa las propuestas. |
-| **`OrganismoExterno`** | Ente colectivo externo a la universidad (financiador o evaluador) que interactúa con la OTRI. |
-| **`OrganismoInstitucional`** | Organismo público de acreditación y estadística (ANECA, INE, etc.) que solicita informes. |
-| **`Persona`** | Individuo vinculado a la universidad (PDI o PAS) que desempeña un rol de investigación o gestión. |
-| **`Investigador`** | Persona del ámbito docente e investigador (PDI) que formaliza la postulación científica y ejecuta los proyectos concedidos. |
-| **`Informe`** | Documento estructurado emitido por la OTRI para justificaciones, auditorías o estadísticas. |
+<div align="center">
 
 |  |
 | :---: |
