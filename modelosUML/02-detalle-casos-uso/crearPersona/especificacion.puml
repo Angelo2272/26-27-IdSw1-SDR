@@ -20,7 +20,7 @@ state crearPersona as "crearPersona()" {
     note on link
     <b>Sistema</b> permite introducir nombre, apellidos, correo, género,
     fecha de nacimiento y estado (por omisión Activo)
-    <b>Sistema</b> permite introducir tipo de personal
+    <b>Sistema</b> permite introducir tipo de persona
     (Investigador, GestorDePropuesta o GestorDeProyecto)
     <b>Sistema</b> permite introducir rol y ORCID
     (si el tipo introducido es Investigador)
@@ -30,7 +30,7 @@ state crearPersona as "crearPersona()" {
 
     SolicitandoDatos -[#green]-> cDatos
     note on link
-    <b>Administrador</b> introduce los datos y el tipo de personal
+    <b>Administrador</b> introduce los datos y el tipo de persona
     (con rol y ORCID si es Investigador)
     <b>Administrador</b> solicita guardar
     end note
@@ -53,16 +53,22 @@ state crearPersona as "crearPersona()" {
     • Permite solicitar abrir personas
     end note
 
-    cDatos -[#red]-> [*]
+    cDatos -[#red]-> SolicitandoDatos
     note on link
     [dato obligatorio faltante o formato no válido]
     <b>Sistema</b> presenta mensaje indicando el dato faltante o no válido
+    <b>Sistema</b> permite introducir los datos nuevamente
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
     end note
 
-    cDatos -[#red]-> [*]
+    cDatos -[#red]-> SolicitandoDatos
     note on link
     [datos con formato válido pero correo u ORCID ya registrado]
     <b>Sistema</b> presenta mensaje de correo u ORCID duplicado
+    <b>Sistema</b> permite introducir los datos nuevamente
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
     end note
 }
 
@@ -73,7 +79,7 @@ end note
 
 crearPersona -[#red]-> PERSONAS_ABIERTO_SALIDA
 note on link
-dato no válido, duplicado o creación cancelada, sin cambios
+creación cancelada, sin cambios
 end note
 
 @enduml

@@ -12,97 +12,57 @@ end note
 
 state editarPersona as "editarPersona()" {
 
-    state e <<choice>>
-    state " " as SolicitandoDatosInvestigador
-    state cDatosInvestigador <<choice>>
-    state " " as SolicitandoDatosGestor
-    state cDatosGestor <<choice>>
+    state " " as SolicitandoDatos
+    state cDatos <<choice>>
 
-    [*] -[#green]-> e
+    [*] -[#green]-> SolicitandoDatos
     note on link
     <b>Sistema</b> presenta los datos actuales de la persona
-    end note
-
-    e -[#green]-> SolicitandoDatosInvestigador
-    note on link
-    [Investigador]
     <b>Sistema</b> permite introducir nombre, apellidos, correo, género,
-    fecha de nacimiento, estado, rol y ORCID
+    fecha de nacimiento y estado
+    <b>Sistema</b> permite introducir rol y ORCID
+    (si la persona es Investigador)
     <b>Sistema</b> permite solicitar guardar
     <b>Sistema</b> permite solicitar cancelar
     end note
 
-    SolicitandoDatosInvestigador -[#green]-> cDatosInvestigador
+    SolicitandoDatos -[#green]-> cDatos
     note on link
     <b>Administrador</b> introduce los datos modificados
+    (incluyendo rol y ORCID si es Investigador)
     <b>Administrador</b> solicita guardar
     end note
 
-    SolicitandoDatosInvestigador -[#red]-> [*]
+    SolicitandoDatos -[#red]-> [*]
     note on link
     <b>Administrador</b> solicita cancelar
     <b>Sistema</b> presenta la persona sin cambios
     end note
 
-    cDatosInvestigador -[#green]-> [*]
+    cDatos -[#green]-> [*]
     note on link
     [datos obligatorios completos, formato válido
     y correo/ORCID no duplicados]
     <b>Sistema</b> presenta la persona con los datos actualizados
     end note
 
-    cDatosInvestigador -[#red]-> [*]
+    cDatos -[#red]-> SolicitandoDatos
     note on link
     [dato obligatorio faltante o formato no válido]
-    <b>Sistema</b> presenta mensaje indicando el dato no válido
-    end note
-
-    cDatosInvestigador -[#red]-> [*]
-    note on link
-    [datos con formato válido pero correo u ORCID
-    ya pertenece a otra persona]
-    <b>Sistema</b> presenta mensaje de correo u ORCID duplicado
-    end note
-
-    e -[#green]-> SolicitandoDatosGestor
-    note on link
-    [GestorDePropuesta o GestorDeProyecto]
-    <b>Sistema</b> permite introducir nombre, apellidos, correo, género,
-    fecha de nacimiento y estado
+    <b>Sistema</b> presenta mensaje indicando el dato faltante o no válido
+    <b>Sistema</b> permite introducir los datos nuevamente
     <b>Sistema</b> permite solicitar guardar
     <b>Sistema</b> permite solicitar cancelar
     end note
 
-    SolicitandoDatosGestor -[#green]-> cDatosGestor
+    cDatos -[#red]-> SolicitandoDatos
     note on link
-    <b>Administrador</b> introduce los datos modificados
-    <b>Administrador</b> solicita guardar
-    end note
-
-    SolicitandoDatosGestor -[#red]-> [*]
-    note on link
-    <b>Administrador</b> solicita cancelar
-    <b>Sistema</b> presenta la persona sin cambios
-    end note
-
-    cDatosGestor -[#green]-> [*]
-    note on link
-    [datos obligatorios completos, formato válido
-    y correo no duplicado]
-    <b>Sistema</b> presenta la persona con los datos actualizados
-    end note
-
-    cDatosGestor -[#red]-> [*]
-    note on link
-    [dato obligatorio faltante o formato no válido]
-    <b>Sistema</b> presenta mensaje indicando el dato no válido
-    end note
-
-    cDatosGestor -[#red]-> [*]
-    note on link
-    [datos con formato válido pero correo
+    [datos con formato válido pero correo u ORCID
     ya pertenece a otra persona]
-    <b>Sistema</b> presenta mensaje de correo duplicado
+    <b>Sistema</b> presenta mensaje de correo u ORCID duplicado
+    <b>Sistema</b> permite introducir los datos nuevamente
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
     end note
 }
 
@@ -113,7 +73,7 @@ end note
 
 editarPersona -[#red]-> PERSONA_ABIERTO_SALIDA
 note on link
-dato no válido, duplicado o edición cancelada, sin cambios
+edición cancelada, sin cambios
 end note
 
 @enduml

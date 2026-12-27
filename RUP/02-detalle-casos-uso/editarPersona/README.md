@@ -38,7 +38,7 @@ Permite al `Administrador` modificar los datos de una persona previamente regist
 
 * **Precondición:** El `Administrador` se encuentra consultando la ficha de la persona en `PERSONA_ABIERTO`.
 * **Postcondición (éxito):** El sistema permanece en `PERSONA_ABIERTO` presentando la persona con los datos actualizados.
-* **Postcondición (alternativo / excepción):** Ante datos obligatorios faltantes, formato no válido, correo/ORCID perteneciente a otra persona o cancelación por el `Administrador`, el sistema muestra el mensaje correspondiente (si aplica) y permanece en `PERSONA_ABIERTO` sin aplicar cambios.
+* **Postcondición (alternativo / excepción):** Ante datos obligatorios faltantes, formato no válido o correo/ORCID perteneciente a otra persona, el sistema presenta el mensaje correspondiente y vuelve a permitir introducir los datos (o cancelar) sin abandonar el caso de uso. Si el `Administrador` solicita cancelar, el sistema retorna a `PERSONA_ABIERTO` sin aplicar cambios.
 * **Reglas de negocio:**
   * Para `Investigador`, los campos editables son `nombre`, `apellidos`, `correo`, `genero`, `fechaDeNacimiento`, `estado`, `rol` y `ORCID`.
   * Para `GestorDePropuesta` y `GestorDeProyecto`, los campos editables son `nombre`, `apellidos`, `correo`, `genero`, `fechaDeNacimiento` y `estado`.

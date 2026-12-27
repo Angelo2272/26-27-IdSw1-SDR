@@ -34,12 +34,12 @@
 
 ## 3. Notas y Contrato
 
-Permite al `Administrador` registrar un nuevo miembro del `Personal` en el sistema introduciendo su tipo (`Investigador`, `GestorDePropuesta` o `GestorDeProyecto`) y sus datos identificativos.
+Permite al `Administrador` registrar una nueva `Persona` en el sistema introduciendo su tipo (`Investigador`, `GestorDePropuesta` o `GestorDeProyecto`) y sus datos identificativos.
 
 * **Precondición:** El `Administrador` se encuentra en `PERSONAS_ABIERTO`.
 * **Postcondición (éxito):** El sistema transiciona a `PERSONA_ABIERTO` presentando la nueva persona creada y habilitando su edición, eliminación, asignación/desasignación a trabajos o el retorno al listado de personas.
-* **Postcondición (alternativo / excepción):** Ante datos obligatorios faltantes, formato no válido, correo/ORCID duplicado o cancelación por el `Administrador`, el sistema muestra el mensaje correspondiente (si aplica) y retorna a `PERSONAS_ABIERTO` sin crear ningún registro.
+* **Postcondición (alternativo / excepción):** Ante datos obligatorios faltantes, formato no válido o correo/ORCID duplicado, el sistema presenta el mensaje correspondiente y vuelve a permitir introducir los datos (o cancelar) sin abandonar el caso de uso. Si el `Administrador` solicita cancelar, el sistema retorna a `PERSONAS_ABIERTO` sin crear ningún registro.
 * **Reglas de negocio:**
-  * Atributos comunes de `Personal`: `nombre`, `apellidos`, `correo`, `genero`, `fechaDeNacimiento` y `estado` (por omisión `Activo`; posibles valores: `Activo`, `De baja`, `Desvinculado`).
+  * Atributos comunes de `Persona`: `nombre`, `apellidos`, `correo`, `genero`, `fechaDeNacimiento` y `estado` (por omisión `Activo`; posibles valores: `Activo`, `De baja`, `Desvinculado`).
   * Si el tipo introducido es `Investigador`, además se habilitan los atributos `rol` y `ORCID`.
-  * No se permiten duplicados de `correo` ni de `ORCID` entre registros de personal.
+  * No se permiten duplicados de `correo` ni de `ORCID` entre registros de personas.
