@@ -34,7 +34,7 @@
 
 ## 3. Notas y Contrato
 
-Permite al `Administrador` consultar el detalle de un proyecto seleccionado desde el listado general o volver a su vista tras gestionar la asignación de personal.
+Permite al `Administrador` consultar el detalle de un proyecto seleccionado desde el listado general o volver a su vista tras gestionar la asignación de personas.
 
-* **Precondición:** El `Administrador` se encuentra en `PROYECTOS_ABIERTO` o gestionando personal del proyecto en `TRABAJO_PERSONA_ABIERTO`.
-* **Postcondición:** El sistema transiciona a `PROYECTO_ABIERTO` presentando los datos definidos para `Proyecto` (junto con los datos vinculados de su `Propuesta` y `Personal`) en el Modelo del Dominio.
+* **Precondición:** El `Administrador` se encuentra en `PROYECTOS_ABIERTO` o gestionando personas del proyecto en `TRABAJO_PERSONA_ABIERTO`.
+* **Postcondición:** El sistema transiciona a `PROYECTO_ABIERTO` presentando los datos definidos para `Proyecto` (junto con los datos vinculados de su `Propuesta` y `Persona`) en el Modelo del Dominio.

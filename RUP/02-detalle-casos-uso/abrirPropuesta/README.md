@@ -34,7 +34,7 @@
 
 ## 3. Notas y Contrato
 
-Permite al `Administrador` consultar el detalle de una propuesta seleccionada desde el listado general o volver a su vista tras gestionar la asignación de personal.
+Permite al `Administrador` consultar el detalle de una propuesta seleccionada desde el listado general o volver a su vista tras gestionar la asignación de personas.
 
-* **Precondición:** El `Administrador` se encuentra en `PROPUESTAS_ABIERTO` o gestionando personal de la propuesta en `TRABAJO_PERSONA_ABIERTO`.
-* **Postcondición:** El sistema transiciona a `PROPUESTA_ABIERTO` presentando los datos definidos para `Propuesta` en el Modelo del Dominio y habilitando su edición, asignación/desasignación de personal, cambio de estado (descartar, rechazar, entregar o conceder), eliminación o el retorno al listado de propuestas.
+* **Precondición:** El `Administrador` se encuentra en `PROPUESTAS_ABIERTO` o gestionando personas de la propuesta en `TRABAJO_PERSONA_ABIERTO`.
+* **Postcondición:** El sistema transiciona a `PROPUESTA_ABIERTO` presentando los datos definidos para `Propuesta` en el Modelo del Dominio y habilitando su edición, asignación/desasignación de personas, cambio de estado (descartar, rechazar, entregar o conceder), eliminación o el retorno al listado de propuestas.
