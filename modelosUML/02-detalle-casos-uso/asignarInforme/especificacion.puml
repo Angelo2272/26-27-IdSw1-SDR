@@ -77,17 +77,17 @@ state asignarInforme as "asignarInforme()" {
 
 asignarInforme -[#green]-> ORGANISMO_INFORME_ABIERTO_SALIDA
 note on link
-informe asignado al organismo
+asignación completada
 end note
 
 asignarInforme -[#red]-> ORGANISMO_ABIERTO_SALIDA
 note on link
-[desde detalle] cancelada o sin informes disponibles, sin cambios
+asignación cancelada o no permitida
 end note
 
 asignarInforme -[#red]-> ORGANISMO_INFORME_ABIERTO_SALIDA
 note on link
-[desde informes] cancelada o sin informes disponibles, sin cambios
+asignación cancelada o no permitida
 end note
 
 @enduml

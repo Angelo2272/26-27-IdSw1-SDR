@@ -60,12 +60,12 @@ state crearOrganismo as "crearOrganismo()" {
 
 crearOrganismo -[#green]-> ORGANISMO_ABIERTO
 note on link
-organismo creado
+creación completada
 end note
 
 crearOrganismo -[#red]-> ORGANISMOS_ABIERTO_SALIDA
 note on link
-creación cancelada, sin cambios
+creación cancelada
 end note
 
 @enduml

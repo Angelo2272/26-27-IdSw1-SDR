@@ -53,12 +53,12 @@ state editarOrganismo as "editarOrganismo()" {
 
 editarOrganismo -[#green]-> ORGANISMO_ABIERTO_SALIDA
 note on link
-datos actualizados
+edición completada
 end note
 
 editarOrganismo -[#red]-> ORGANISMO_ABIERTO_SALIDA
 note on link
-edición cancelada, sin cambios
+edición cancelada
 end note
 
 @enduml

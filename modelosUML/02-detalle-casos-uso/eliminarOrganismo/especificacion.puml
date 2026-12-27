@@ -55,22 +55,22 @@ state eliminarOrganismo as "eliminarOrganismo()" {
 
 eliminarOrganismo -[#green]-> ORGANISMOS_ABIERTO_SALIDA
 note on link
-[desde listado] organismo eliminado
+eliminación completada
 end note
 
 eliminarOrganismo -[#red]-> ORGANISMOS_ABIERTO_SALIDA
 note on link
-[desde listado] cancelada o no permitida, sin cambios
+eliminación cancelada o no permitida
 end note
 
 eliminarOrganismo -[#green]-> ORGANISMO_ABIERTO_SALIDA
 note on link
-[desde detalle] organismo eliminado
+eliminación completada
 end note
 
 eliminarOrganismo -[#red]-> ORGANISMO_ABIERTO_SALIDA
 note on link
-[desde detalle] cancelada o no permitida, sin cambios
+eliminación cancelada o no permitida
 end note
 
 @enduml

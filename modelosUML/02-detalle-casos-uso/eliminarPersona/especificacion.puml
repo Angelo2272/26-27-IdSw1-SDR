@@ -64,22 +64,22 @@ state eliminarPersona as "eliminarPersona()" {
 
 eliminarPersona -[#green]-> PERSONAS_ABIERTO_SALIDA
 note on link
-[desde listado] baja lógica aplicada
+eliminación completada
 end note
 
 eliminarPersona -[#red]-> PERSONAS_ABIERTO_SALIDA
 note on link
-[desde listado] cancelada o no permitida, sin cambios
+eliminación cancelada o no permitida
 end note
 
 eliminarPersona -[#green]-> PERSONA_ABIERTO_SALIDA
 note on link
-[desde detalle] baja lógica aplicada
+eliminación completada
 end note
 
 eliminarPersona -[#red]-> PERSONA_ABIERTO_SALIDA
 note on link
-[desde detalle] cancelada o no permitida, sin cambios
+eliminación cancelada o no permitida
 end note
 
 @enduml

@@ -75,17 +75,17 @@ state asignarATrabajo as "asignarATrabajo()" {
 
 asignarATrabajo -[#green]-> PERSONA_TRABAJO_ABIERTO_SALIDA
 note on link
-persona asignada al trabajo
+asignación completada
 end note
 
 asignarATrabajo -[#red]-> PERSONA_ABIERTO_SALIDA
 note on link
-[desde detalle] cancelada o no permitida, sin cambios
+asignación cancelada o no permitida
 end note
 
 asignarATrabajo -[#red]-> PERSONA_TRABAJO_ABIERTO_SALIDA
 note on link
-[desde trabajos] cancelada o no permitida, sin cambios
+asignación cancelada o no permitida
 end note
 
 @enduml
