@@ -50,14 +50,8 @@ state editarPersona as "editarPersona()" {
 
     cDatos -[#red]-> Inicio
     note on link
-    [dato obligatorio faltante o formato no válido]
-    <b>Sistema</b> presenta mensaje indicando el dato faltante o no válido
-    end note
-
-    cDatos -[#red]-> Inicio
-    note on link
-    [correo u ORCID ya pertenece a otra persona]
-    <b>Sistema</b> presenta mensaje de correo u ORCID duplicado
+    [dato faltante, formato no válido o correo/ORCID duplicados]
+    <b>Sistema</b> presenta mensaje indicando el error
     end note
 }
 

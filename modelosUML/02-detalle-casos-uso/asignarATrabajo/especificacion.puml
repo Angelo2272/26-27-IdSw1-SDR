@@ -41,17 +41,8 @@ state asignarATrabajo as "asignarATrabajo()" {
 
     cDisponible -[#red]-> [*]
     note on link
-    [persona en estado Desvinculado]
-    <b>Sistema</b> presenta aviso de que no es posible asignar
-    trabajos a una persona desvinculada
-    end note
-
-    cDisponible -[#red]-> [*]
-    note on link
-    [persona no desvinculada pero sin trabajos
-    compatibles disponibles]
-    <b>Sistema</b> presenta aviso de que no hay trabajos
-    disponibles para asignar
+    [persona en estado Desvinculado o sin trabajos compatibles disponibles]
+    <b>Sistema</b> presenta aviso indicando el motivo por el cual no es posible asignar
     end note
 
     SolicitandoTrabajo -[#green]-> cAsignacion
