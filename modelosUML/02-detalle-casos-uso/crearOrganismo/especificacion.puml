@@ -1,0 +1,71 @@
+@startuml crearOrganismo
+
+skinparam linetype polyline
+
+state ORGANISMOS_ABIERTO
+state ORGANISMO_ABIERTO
+state ORGANISMOS_ABIERTO_SALIDA as "ORGANISMOS_ABIERTO"
+
+ORGANISMOS_ABIERTO -[#green]-> crearOrganismo
+note on link
+<b>Administrador</b> solicita crear organismo
+end note
+
+state crearOrganismo as "crearOrganismo()" {
+
+    state " " as Inicio
+    state " " as SolicitandoDatos
+    state cDatos <<choice>>
+
+    [*] -[#green]-> Inicio
+    Inicio -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> permite introducir nombre y siglas
+    <b>Sistema</b> permite introducir tipo de organismo
+    (EntidadFinanciera u OrganismoInstitucional)
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SolicitandoDatos -[#green]-> cDatos
+    note on link
+    <b>Administrador</b> introduce los datos y el tipo de organismo
+    <b>Administrador</b> solicita guardar
+    end note
+
+    SolicitandoDatos -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta el listado de organismos sin cambios
+    end note
+
+    cDatos -[#green]-> [*]
+    note on link
+    [datos obligatorios completos, formato válido
+    y nombre/siglas no registrados]
+    <b>Sistema</b> presenta el organismo creado con sus datos
+    • Permite solicitar editar organismo
+    • Permite solicitar eliminar organismo
+    • Permite solicitar asignar informe
+    • Permite solicitar desasignar informe
+    • Permite solicitar abrir organismos
+    end note
+
+    cDatos -[#red]-> Inicio
+    note on link
+    [dato faltante, formato no válido o nombre/siglas ya registrados]
+    <b>Sistema</b> presenta mensaje indicando el error
+    end note
+}
+
+crearOrganismo -[#green]-> ORGANISMO_ABIERTO
+note on link
+organismo creado
+end note
+
+crearOrganismo -[#red]-> ORGANISMOS_ABIERTO_SALIDA
+note on link
+creación cancelada, sin cambios
+end note
+
+@enduml
