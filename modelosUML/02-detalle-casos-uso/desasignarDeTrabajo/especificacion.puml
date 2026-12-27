@@ -71,22 +71,22 @@ state desasignarDeTrabajo as "desasignarDeTrabajo()" {
 
 desasignarDeTrabajo -[#green]-> PERSONA_ABIERTO_SALIDA
 note on link
-[desde detalle] persona desasignada del trabajo
+desasignación completada
 end note
 
 desasignarDeTrabajo -[#red]-> PERSONA_ABIERTO_SALIDA
 note on link
-[desde detalle] cancelada o no permitida, sin cambios
+desasignación cancelada o no permitida
 end note
 
 desasignarDeTrabajo -[#green]-> PERSONA_TRABAJO_ABIERTO_SALIDA
 note on link
-[desde trabajos] persona desasignada del trabajo
+desasignación completada
 end note
 
 desasignarDeTrabajo -[#red]-> PERSONA_TRABAJO_ABIERTO_SALIDA
 note on link
-[desde trabajos] cancelada o no permitida, sin cambios
+desasignación cancelada o no permitida
 end note
 
 @enduml

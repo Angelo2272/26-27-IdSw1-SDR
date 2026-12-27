@@ -64,12 +64,12 @@ state crearPersona as "crearPersona()" {
 
 crearPersona -[#green]-> PERSONA_ABIERTO
 note on link
-persona creada
+creación completada
 end note
 
 crearPersona -[#red]-> PERSONAS_ABIERTO_SALIDA
 note on link
-creación cancelada, sin cambios
+creación cancelada
 end note
 
 @enduml

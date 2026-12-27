@@ -1,0 +1,64 @@
+@startuml editarOrganismo
+
+skinparam linetype polyline
+
+state ORGANISMO_ABIERTO
+state ORGANISMO_ABIERTO_SALIDA as "ORGANISMO_ABIERTO"
+
+ORGANISMO_ABIERTO -[#green]-> editarOrganismo
+note on link
+<b>Administrador</b> solicita editar organismo
+end note
+
+state editarOrganismo as "editarOrganismo()" {
+
+    state " " as Inicio
+    state " " as SolicitandoDatos
+    state cDatos <<choice>>
+
+    [*] -[#green]-> Inicio
+    Inicio -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta los datos actuales del organismo
+    <b>Sistema</b> permite introducir nombre y siglas
+    <b>Sistema</b> permite solicitar guardar
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    SolicitandoDatos -[#green]-> cDatos
+    note on link
+    <b>Administrador</b> introduce los datos modificados
+    <b>Administrador</b> solicita guardar
+    end note
+
+    SolicitandoDatos -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta el organismo sin cambios
+    end note
+
+    cDatos -[#green]-> [*]
+    note on link
+    [datos obligatorios completos, formato válido
+    y nombre/siglas no duplicados]
+    <b>Sistema</b> presenta el organismo con los datos actualizados
+    end note
+
+    cDatos -[#red]-> Inicio
+    note on link
+    [dato faltante, formato no válido o nombre/siglas duplicados]
+    <b>Sistema</b> presenta mensaje indicando el error
+    end note
+}
+
+editarOrganismo -[#green]-> ORGANISMO_ABIERTO_SALIDA
+note on link
+edición completada
+end note
+
+editarOrganismo -[#red]-> ORGANISMO_ABIERTO_SALIDA
+note on link
+edición cancelada
+end note
+
+@enduml

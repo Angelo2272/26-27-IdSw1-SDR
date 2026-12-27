@@ -1,0 +1,93 @@
+@startuml asignarInforme
+
+skinparam linetype polyline
+
+state ORGANISMO_ABIERTO
+state ORGANISMO_INFORME_ABIERTO
+state ORGANISMO_INFORME_ABIERTO_SALIDA as "ORGANISMO_INFORME_ABIERTO"
+state ORGANISMO_ABIERTO_SALIDA as "ORGANISMO_ABIERTO"
+
+ORGANISMO_ABIERTO -[#green]-> asignarInforme
+note on link
+<b>Administrador</b> solicita asignar informe
+end note
+
+ORGANISMO_INFORME_ABIERTO -[#green]-> asignarInforme
+
+state asignarInforme as "asignarInforme()" {
+
+    state cDisponible <<choice>>
+    state " " as ListandoInformes
+    state " " as SolicitandoInforme
+    state cAsignacion <<choice>>
+
+    [*] -[#green]-> cDisponible
+    note on link
+    <b>Sistema</b> presenta el organismo y los informes
+    disponibles para asignar
+    end note
+
+    cDisponible -[#green]-> ListandoInformes
+    note on link
+    [existen informes disponibles no asignados al organismo]
+    end note
+
+    ListandoInformes -[#green]-> SolicitandoInforme
+    note on link
+    <b>Sistema</b> presenta los informes disponibles
+    <b>Sistema</b> permite introducir informe
+    <b>Sistema</b> permite solicitar confirmar asignación
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    cDisponible -[#red]-> [*]
+    note on link
+    [no existen informes disponibles para asignar]
+    <b>Sistema</b> presenta aviso de que no hay informes
+    disponibles para asignar
+    end note
+
+    SolicitandoInforme -[#green]-> cAsignacion
+    note on link
+    <b>Administrador</b> introduce informe
+    <b>Administrador</b> solicita confirmar asignación
+    end note
+
+    SolicitandoInforme -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta la vista anterior sin cambios
+    end note
+
+    cAsignacion -[#green]-> [*]
+    note on link
+    [informe introducido válido y no asignado previamente al organismo]
+    <b>Sistema</b> presenta los informes asignados al organismo actualizados
+    • Permite solicitar asignar informe
+    • Permite solicitar desasignar informe
+    • Permite solicitar abrir organismo
+    end note
+
+    cAsignacion -[#red]-> ListandoInformes
+    note on link
+    [informe no introducido, no válido o ya asignado al organismo]
+    <b>Sistema</b> presenta mensaje de asignación no válida
+    end note
+}
+
+asignarInforme -[#green]-> ORGANISMO_INFORME_ABIERTO_SALIDA
+note on link
+asignación completada
+end note
+
+asignarInforme -[#red]-> ORGANISMO_ABIERTO_SALIDA
+note on link
+asignación cancelada o no permitida
+end note
+
+asignarInforme -[#red]-> ORGANISMO_INFORME_ABIERTO_SALIDA
+note on link
+asignación cancelada o no permitida
+end note
+
+@enduml

@@ -1,0 +1,76 @@
+@startuml eliminarOrganismo
+
+skinparam linetype polyline
+
+state ORGANISMOS_ABIERTO
+state ORGANISMO_ABIERTO
+state ORGANISMOS_ABIERTO_SALIDA as "ORGANISMOS_ABIERTO"
+state ORGANISMO_ABIERTO_SALIDA as "ORGANISMO_ABIERTO"
+
+ORGANISMOS_ABIERTO -[#green]-> eliminarOrganismo
+note on link
+<b>Administrador</b> solicita eliminar organismo
+end note
+
+ORGANISMO_ABIERTO -[#green]-> eliminarOrganismo
+
+state eliminarOrganismo as "eliminarOrganismo()" {
+
+    state cElegible <<choice>>
+    state " " as ConfirmandoEliminacion
+
+    [*] -[#green]-> cElegible
+    note on link
+    <b>Sistema</b> presenta los datos del organismo seleccionado
+    end note
+
+    cElegible -[#green]-> ConfirmandoEliminacion
+    note on link
+    [sin convocatorias, proyectos ni informes asociados]
+    <b>Sistema</b> presenta aviso de confirmación de eliminación
+    <b>Sistema</b> permite solicitar confirmar eliminación
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    cElegible -[#red]-> [*]
+    note on link
+    [con convocatorias, proyectos o informes asociados]
+    <b>Sistema</b> presenta aviso de que el organismo mantiene
+    registros asociados que impiden su eliminación
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta confirmación de eliminación del organismo
+    (o el listado de organismos actualizado)
+    end note
+
+    ConfirmandoEliminacion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta la vista anterior sin cambios
+    end note
+}
+
+eliminarOrganismo -[#green]-> ORGANISMOS_ABIERTO_SALIDA
+note on link
+eliminación completada
+end note
+
+eliminarOrganismo -[#red]-> ORGANISMOS_ABIERTO_SALIDA
+note on link
+eliminación cancelada o no permitida
+end note
+
+eliminarOrganismo -[#green]-> ORGANISMO_ABIERTO_SALIDA
+note on link
+eliminación completada
+end note
+
+eliminarOrganismo -[#red]-> ORGANISMO_ABIERTO_SALIDA
+note on link
+eliminación cancelada o no permitida
+end note
+
+@enduml

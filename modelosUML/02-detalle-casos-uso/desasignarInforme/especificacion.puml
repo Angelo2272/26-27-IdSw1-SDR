@@ -1,0 +1,95 @@
+@startuml desasignarInforme
+
+skinparam linetype polyline
+
+state ORGANISMO_ABIERTO
+state ORGANISMO_INFORME_ABIERTO
+state ORGANISMO_ABIERTO_SALIDA as "ORGANISMO_ABIERTO"
+state ORGANISMO_INFORME_ABIERTO_SALIDA as "ORGANISMO_INFORME_ABIERTO"
+
+ORGANISMO_ABIERTO -[#green]-> desasignarInforme
+note on link
+<b>Administrador</b> solicita desasignar informe
+end note
+
+ORGANISMO_INFORME_ABIERTO -[#green]-> desasignarInforme
+
+state desasignarInforme as "desasignarInforme()" {
+
+    state cTieneInformes <<choice>>
+    state " " as ListandoInformes
+    state " " as SolicitandoInformeAsignado
+    state cDesasignacion <<choice>>
+
+    [*] -[#green]-> cTieneInformes
+    note on link
+    <b>Sistema</b> presenta los informes actualmente asignados al organismo
+    end note
+
+    cTieneInformes -[#green]-> ListandoInformes
+    note on link
+    [organismo tiene al menos un informe asignado]
+    end note
+
+    ListandoInformes -[#green]-> SolicitandoInformeAsignado
+    note on link
+    <b>Sistema</b> permite introducir informe asignado
+    <b>Sistema</b> permite solicitar confirmar desasignación
+    <b>Sistema</b> permite solicitar cancelar
+    end note
+
+    cTieneInformes -[#red]-> [*]
+    note on link
+    [organismo sin informes asignados]
+    <b>Sistema</b> presenta aviso de que el organismo
+    no tiene informes asignados
+    end note
+
+    SolicitandoInformeAsignado -[#green]-> cDesasignacion
+    note on link
+    <b>Administrador</b> introduce informe asignado
+    <b>Administrador</b> solicita confirmar desasignación
+    end note
+
+    SolicitandoInformeAsignado -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta la vista anterior sin cambios
+    end note
+
+    cDesasignacion -[#green]-> [*]
+    note on link
+    [informe introducido válido y no entregado]
+    <b>Sistema</b> presenta los informes del organismo actualizados
+    tras la desasignación
+    end note
+
+    cDesasignacion -[#red]-> ListandoInformes
+    note on link
+    [informe no introducido, no válido o en estado Entregado]
+    <b>Sistema</b> presenta aviso de que el informe no es válido
+    o ya se encuentra entregado
+    end note
+}
+
+desasignarInforme -[#green]-> ORGANISMO_ABIERTO_SALIDA
+note on link
+desasignación completada
+end note
+
+desasignarInforme -[#red]-> ORGANISMO_ABIERTO_SALIDA
+note on link
+desasignación cancelada o no permitida
+end note
+
+desasignarInforme -[#green]-> ORGANISMO_INFORME_ABIERTO_SALIDA
+note on link
+desasignación completada
+end note
+
+desasignarInforme -[#red]-> ORGANISMO_INFORME_ABIERTO_SALIDA
+note on link
+desasignación cancelada o no permitida
+end note
+
+@enduml

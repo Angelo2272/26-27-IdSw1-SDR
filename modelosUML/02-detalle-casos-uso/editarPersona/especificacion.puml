@@ -57,12 +57,12 @@ state editarPersona as "editarPersona()" {
 
 editarPersona -[#green]-> PERSONA_ABIERTO_SALIDA
 note on link
-datos actualizados
+edición completada
 end note
 
 editarPersona -[#red]-> PERSONA_ABIERTO_SALIDA
 note on link
-edición cancelada, sin cambios
+edición cancelada
 end note
 
 @enduml
