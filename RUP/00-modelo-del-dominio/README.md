@@ -1,7 +1,7 @@
-<div align=left>
+<div align=center>
 
-|[![](https://img.shields.io/badge/-Inicio-24292e?style=flat&logo=Emlakjet&logoColor=white)](/README.md) [![](https://img.shields.io/badge/-RUP-24292e?style=flat&logo=Elsevier&logoColor=white)](/RUP/README.md) [![](https://img.shields.io/badge/-Modelo_del_dominio-0969da?style=flat&logo=freedesktop.org&logoColor=white)](/RUP/00-modelo-del-dominio/README.md) [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=flat&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md) [![](https://img.shields.io/badge/-Diagrama_de_contexto-24292e?style=flat&logo=thealgorithms&logoColor=white)](/RUP/01-actores-casos-uso/README.md#diagrama-de-contexto)  [![](https://img.shields.io/badge/-Priorización-24292e?style=flat&logo=ticktick&logoColor=white)](/RUP/01-actores-casos-uso/priorizacion.md)  [![](https://img.shields.io/badge/-Detalle_Casos_de_Uso-24292e?style=flat&logo=readthedocs&logoColor=white)](/RUP/02-detalle-casos-uso/README.md) [![](https://img.shields.io/badge/-Sesiones-24292e?style=flat&logo=buffer&logoColor=white)](/documentos/sesiones/README.md) [![](https://img.shields.io/badge/-Evidencias-24292e?style=flat&logo=googlesheets&logoColor=white)](/evidencias/sesion01/) [![](https://img.shields.io/badge/-Uso_de_IA-24292e?style=flat&logo=probot&logoColor=white)](/AI-uso.md)
-|-:
+|[![](https://img.shields.io/badge/-Inicio-24292e?style=flat&logo=Emlakjet&logoColor=white)](/README.md) [![](https://img.shields.io/badge/-RUP-24292e?style=flat&logo=Elsevier&logoColor=white)](/RUP/README.md) [![](https://img.shields.io/badge/-Modelo_del_dominio-0969da?style=flat&logo=freedesktop.org&logoColor=white)](/RUP/00-modelo-del-dominio/README.md) [![](https://img.shields.io/badge/-Actores_&_Casos_de_Uso-24292e?style=flat&logo=crewunited&logoColor=white)](/RUP/01-actores-casos-uso/README.md) [![](https://img.shields.io/badge/-Diagrama_de_contexto-24292e?style=flat&logo=thealgorithms&logoColor=white)](/RUP/01-actores-casos-uso/README.md#diagrama-de-contexto)  [![](https://img.shields.io/badge/-Priorización-24292e?style=flat&logo=ticktick&logoColor=white)](/RUP/01-actores-casos-uso/priorizacion.md)  [![](https://img.shields.io/badge/-Detalle_Casos_de_Uso-24292e?style=flat&logo=readthedocs&logoColor=white)](/RUP/02-detalle-casos-uso/README.md)<br>[![](https://img.shields.io/badge/-Sesiones-24292e?style=flat&logo=buffer&logoColor=white)](/documentos/sesiones/README.md) [![](https://img.shields.io/badge/-Evidencias-24292e?style=flat&logo=googlesheets&logoColor=white)](/evidencias/sesion01/) [![](https://img.shields.io/badge/-Uso_de_IA-24292e?style=flat&logo=probot&logoColor=white)](/AI-uso.md)
+|:-:
 
 </div>
 
@@ -43,60 +43,43 @@
 
 ## 2. Diagrama de Objetos
 
-Instanciación concreta del modelo del dominio que ejemplifica la operativa real de la OTRI a partir del registro de convocatorias y propuestas (caso real basado en SODERCAN y el proyecto *Proteína Circular - PROCI*). Muestra cómo interactúan las instancias de entidades, las personas asignadas (gestores e investigadores) y los informes emitidos y solicitados.
-
 <div align="center">
 
 | Diagrama de Objetos |
 | :---: |
-| ![](/images/00-modelo-del-dominio/Diagrama-de-objetos.svg) |
+| ![](/images/00-modelo-del-dominio/diagrama-de-objetos.svg) |
 | *Fuente: [diagrama-de-objetos.puml](/modelosUML/00-modelo-del-dominio/diagrama-de-objetos.puml)* |
 
 </div>
 
 ---
 
-## 3. Ciclos de Vida y Diagramas de Estados
+## 3. Diagramas de Estados
 
 ### 3.1. Estados de la Propuesta
 
 <div align="center">
 
-| Propuesta |
+|  |
 | :---: |
 | ![](/images/00-modelo-del-dominio/diagrama-de-estados-propuesta.svg) |
 | *Fuente: [diagrama-de-estados-propuesta.puml](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-propuesta.puml)* |
 
 </div>
 
-### 3.2. Estados del Proyecto
-
-
-<div align="center">
-
-| Proyecto |
-| :---: |
-| ![](/images/00-modelo-del-dominio/diagrama-de-estados-proyecto.svg) |
-| *Fuente: [diagrama-de-estados-proyecto.puml](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-proyecto.puml)* |
-
-</div>
-
-### 3.3. Estados del Informe
+### 3.2. Estados del Informe
 
 <div align="center">
 
-| Informe |
+|  |
 | :---: |
 | ![](/images/00-modelo-del-dominio/diagrama-de-estados-informe.svg) |
 | *Fuente: [diagrama-de-estados-informe.puml](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-informe.puml)* |
 
 </div>
 
----
 
-## 4. Glosario
-
-### 4.1. Entidades del Dominio
+### 3.3. Estados del Proyecto
 
 | Entidad | Definición de Negocio |
 | :--- | :--- |
@@ -110,8 +93,9 @@ Instanciación concreta del modelo del dominio que ejemplifica la operativa real
 | **`Investigador`** | Persona del ámbito docente e investigador (PDI) que formaliza la postulación científica y ejecuta los proyectos concedidos. |
 | **`Informe`** | Documento estructurado emitido por la OTRI para justificaciones, auditorías o estadísticas. |
 
-### 4.2. Relaciones del Negocio
+|  |
+| :---: |
+| ![](/images/00-modelo-del-dominio/diagrama-de-estados-proyecto.svg) |
+| *Fuente: [diagrama-de-estados-proyecto.puml](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-proyecto.puml)* |
 
-| Relación | Entidades | Definición y Alcance |
-| :--- | :---: | :--- |
-| **`presenta y coordina`** | `Investigador` — `Propuesta` | Vincula al investigador con la propuesta. La **presentación** comprende la elaboración y justificación técnica, científica y presupuestaria de la propuesta, mientras que su posterior **coordinación** abarca la articulación del equipo investigador y el seguimiento del expediente durante su tramitación ante la OTRI. |
+</div>

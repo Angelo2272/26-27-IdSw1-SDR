@@ -6,18 +6,23 @@ state "En elaboración" as EnElaboracion
 state "En revisión" as EnRevision
 state "Entregado" as Entregado
 
-[*] --> Solicitado
+[*] -[#D97706]-> Solicitado
 
-Solicitado --> PendienteAsignacion : recibir solicitud
+Solicitado -[#2563EB]-> PendienteAsignacion : recibir solicitud
 
-PendienteAsignacion --> EnElaboracion : asignar responsable
+PendienteAsignacion -[#2563EB]-> EnElaboracion : asignar responsable
 
-EnElaboracion --> EnRevision : completar informe
+EnElaboracion -[#2563EB]-> EnRevision : completar informe
 
-EnRevision --> EnElaboracion : rechazar informe
+EnRevision -[#2563EB]-> EnElaboracion : rechazar informe
 
-EnRevision --> Entregado : validar informe y entregar informe
+EnRevision -[#2563EB]-> Entregado : validar informe y entregar informe
 
 Entregado --> [*]
+
+legend bottom
+  |<#2563EB>  | OTRI (Interno) |
+  |<#D97706>  | Entidad / Organismo Externo |
+end legend
 
 @enduml

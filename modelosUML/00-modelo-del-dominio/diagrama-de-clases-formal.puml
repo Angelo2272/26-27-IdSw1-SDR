@@ -108,6 +108,12 @@ Propuesta "1" --> "0..1" Proyecto : se convierte
 Convocatoria "1" o-- "0..*" Propuesta : recibe
 EntidadFinanciera "1..*" -d- "0..*" Proyecto : financia >
 
+Personal <|-d- GestorDePropuesta
+Personal <|-d- GestorDeProyecto
+Personal <|-d- Investigador
+
+Propuesta "0..*" -u- "1" GestorDePropuesta : expone <
+Proyecto "0..*" -u- "1" GestorDeProyecto : coordina <
 Propuesta "0..*" -u- "1..*" Investigador : presenta <
 Proyecto "0..*" -u- "1..*" Investigador : ejecuta <
 
