@@ -1,0 +1,46 @@
+@startuml asignarPersona
+
+skinparam linetype polyline
+
+state "PROYECTO_ABIERTO" as ProyectoAbiertoEntrada
+state "TRABAJO_PERSONA_ABIERTO" as TrabajoPersonaEntrada
+state "TRABAJO_PERSONA_ABIERTO" as TrabajoPersonaSalida
+
+ProyectoAbiertoEntrada -[#green]-> asignarPersona
+note on link
+<b>Administrador</b> solicita asignar persona
+end note
+
+TrabajoPersonaEntrada -[#green]-> asignarPersona
+note on link
+<b>Administrador</b> solicita introducir otra persona
+end note
+
+state asignarPersona as "asignarPersona()" {
+
+    state " " as PresentandoPersonal
+    state " " as IntroduciendoDatosPersona
+    state " " as PresentandoAsignacion
+
+    [*] -[#green]-> PresentandoPersonal
+    note on link
+    <b>Sistema</b> presenta el personal registrado en el sistema
+    <b>Sistema</b> permite introducir los datos identificativos de la persona a asociar
+    end note
+
+    PresentandoPersonal -[#green]-> IntroduciendoDatosPersona
+    note on link
+    <b>Administrador</b> introduce los datos identificativos de la persona
+    end note
+
+    IntroduciendoDatosPersona -[#green]-> PresentandoAsignacion
+    note on link
+    <b>Sistema</b> presenta el personal asociado al proyecto
+    end note
+
+    PresentandoAsignacion -[#green]-> [*]
+}
+
+asignarPersona -[#green]-> TrabajoPersonaSalida
+
+@enduml
