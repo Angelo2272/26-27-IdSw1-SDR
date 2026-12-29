@@ -1,0 +1,46 @@
+@startuml eliminarProyecto
+
+skinparam linetype polyline
+
+state "PROYECTOS_ABIERTO" as ProyectosAbiertoEntrada
+state "PROYECTO_ABIERTO" as ProyectoAbiertoEntrada
+state "PROYECTOS_ABIERTO" as ProyectosAbiertoSalida
+
+ProyectosAbiertoEntrada -[#green]-> eliminarProyecto
+note on link
+<b>Administrador</b> solicita eliminar un proyecto del listado
+end note
+
+ProyectoAbiertoEntrada -[#green]-> eliminarProyecto
+note on link
+<b>Administrador</b> solicita eliminar el proyecto abierto
+end note
+
+state eliminarProyecto as "eliminarProyecto()" {
+
+    state " " as PresentandoProyectos
+    state " " as SolicitandoEliminacion
+    state " " as PresentandoProyectosActualizados
+
+    [*] -[#green]-> PresentandoProyectos
+    note on link
+    <b>Sistema</b> presenta los proyectos disponibles
+    <b>Sistema</b> permite solicitar eliminar un proyecto
+    end note
+
+    PresentandoProyectos -[#green]-> SolicitandoEliminacion
+    note on link
+    <b>Administrador</b> solicita eliminar el proyecto identificado
+    end note
+
+    SolicitandoEliminacion -[#green]-> PresentandoProyectosActualizados
+    note on link
+    <b>Sistema</b> presenta los proyectos disponibles sin el proyecto eliminado
+    end note
+
+    PresentandoProyectosActualizados -[#green]-> [*]
+}
+
+eliminarProyecto -[#green]-> ProyectosAbiertoSalida
+
+@enduml
