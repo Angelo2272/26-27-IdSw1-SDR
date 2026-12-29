@@ -1,0 +1,40 @@
+@startuml desasignarPersona
+
+skinparam linetype polyline
+
+state "PROYECTO_ABIERTO" as ProyectoAbiertoEntrada
+state "PROYECTO_ABIERTO" as ProyectoAbiertoSalida
+
+ProyectoAbiertoEntrada -[#green]-> desasignarPersona
+note on link
+<b>Administrador</b> solicita desasignar persona
+end note
+
+state desasignarPersona as "desasignarPersona()" {
+
+    state " " as PresentandoPersonal
+    state " " as SolicitandoDesasignacion
+    state " " as PresentandoPersonalActualizado
+
+    [*] -[#green]-> PresentandoPersonal
+    note on link
+    <b>Sistema</b> presenta el personal asociado al proyecto
+    <b>Sistema</b> permite solicitar desasignar una persona
+    end note
+
+    PresentandoPersonal -[#green]-> SolicitandoDesasignacion
+    note on link
+    <b>Administrador</b> solicita desasignar una persona identificada
+    end note
+
+    SolicitandoDesasignacion -[#green]-> PresentandoPersonalActualizado
+    note on link
+    <b>Sistema</b> presenta el personal asociado al proyecto sin la persona desasignada
+    end note
+
+    PresentandoPersonalActualizado -[#green]-> [*]
+}
+
+desasignarPersona -[#green]-> ProyectoAbiertoSalida
+
+@enduml
