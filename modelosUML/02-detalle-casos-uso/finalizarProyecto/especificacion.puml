@@ -1,0 +1,27 @@
+@startuml finalizarProyecto
+
+skinparam linetype polyline
+
+state "PROYECTO_ABIERTO" as ProyectoAbiertoEntrada
+state "PROYECTO_ABIERTO" as ProyectoAbiertoSalida
+
+ProyectoAbiertoEntrada -[#green]-> finalizarProyecto
+note on link
+<b>Administrador</b> solicita finalizar el proyecto
+end note
+
+state finalizarProyecto as "finalizarProyecto()" {
+
+    state " " as PresentandoProyectoEnRevision
+
+    [*] -[#green]-> PresentandoProyectoEnRevision
+    note on link
+    <b>Sistema</b> presenta el proyecto en estado En revisión
+    end note
+
+    PresentandoProyectoEnRevision -[#green]-> [*]
+}
+
+finalizarProyecto -[#green]-> ProyectoAbiertoSalida
+
+@enduml
