@@ -1,0 +1,27 @@
+@startuml abrirHistorial
+
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+state HISTORIAL_ABIERTO
+
+SISTEMA_DISPONIBLE -[#green]-> abrirHistorial
+note on link
+<b>Administrador</b> solicita abrir historial
+end note
+
+state abrirHistorial as "abrirHistorial()" {
+
+    state " " as PresentandoHistorial
+
+    [*] -[#green]-> PresentandoHistorial
+    note on link
+    <b>Sistema</b> presenta el historial disponible
+    end note
+
+    PresentandoHistorial -[#green]-> [*]
+}
+
+abrirHistorial -[#green]-> HISTORIAL_ABIERTO
+
+@enduml
