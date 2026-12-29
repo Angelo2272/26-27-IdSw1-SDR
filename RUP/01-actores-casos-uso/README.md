@@ -53,7 +53,8 @@
 | | `Administrador` | Gestión de Persona | `abrirPersona()`, `abrirPersonas()`, `crearPersona()`, `editarPersona()`, `eliminarPersona()`, `asignarATrabajo()`, `desasignarDeTrabajo()` |
 | **Proyectos** | `Administrador` | Gestión de Proyectos | `abrirProyecto()`, `abrirProyectos()`, `editarProyecto()`, `eliminarProyecto()`, `finalizarProyecto()`, `abrirHistorial()` |
 | **Filtrado e Informes** | `Administrador` | Gestión de Organismos | `crearOrganismo()`, `abrirOrganismo()`, `abrirOrganismos()`, `editarOrganismo()`, `eliminarOrganismo()` |
-| | `Administrador` | Gestión de Informes | `abrirInformes()`, `abrirInforme()`, `generarInforme()`, `editarInforme()`, `eliminarInforme()`, `descargarInforme()`, `filtrarRegistros()` |
+| | `Administrador` | Gestión de Usuarios | `abrirUsuarios()`, `crearUsuario()`, `abrirUsuario()`, `editarUsuario()`, `eliminarUsuario()` |
+| | `Administrador` | Gestión de Informes | `abrirInformes()`, `abrirInforme()`, `crearInforme()`, `generarInforme()`, `editarInforme()`, `eliminarInforme()`, `descargarInforme()`, `asignarResponsable()`, `desasignarResponsable()`, `filtrarRegistros()` |
 
 ---
 

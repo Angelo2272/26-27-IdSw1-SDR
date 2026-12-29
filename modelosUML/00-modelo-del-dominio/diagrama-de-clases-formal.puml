@@ -60,6 +60,7 @@ class Informe {
   periodoCubierto
   estado
   contenidoAdicional
+  observaciones
 }
 
 class Investigador {
@@ -93,6 +94,12 @@ class Personal {
   estado
 }
 
+class Usuario {
+  nombreUsuario
+  clave
+  estado
+}
+
 OrganismoExterno <|-- EntidadFinanciera
 OrganismoExterno <|-- OrganismoInstitucional
 
@@ -110,6 +117,8 @@ Proyecto "0..*" -u- "1" GestorDeProyecto : coordina <
 Propuesta "0..*" -u- "1..*" Investigador : presenta <
 Proyecto "0..*" -u- "1..*" Investigador : ejecuta <
 
+Personal "1" -- "0..1" Usuario : tiene cuenta >
+Usuario "0..1" -d- "0..*" Informe : es responsable de >
 OrganismoExterno "1" -d- "0..*" Informe : solicita >
 Informe "0..*" ..> "0..*" Propuesta : refleja datos de
 Informe "0..*" ..> "0..*" Proyecto : refleja datos de

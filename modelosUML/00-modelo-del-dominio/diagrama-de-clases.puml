@@ -25,6 +25,8 @@ class GestorDePropuesta
 
 class Personal 
 
+class Usuario
+
 OrganismoExterno <|-- EntidadFinanciera
 OrganismoExterno <|-- OrganismoInstitucional
 
@@ -45,5 +47,7 @@ Proyecto -u- Investigador: ejecuta <
 OrganismoExterno -d- Informe: solicita >
 Informe -- Propuesta : refleja datos de >
 Informe -- Proyecto : refleja datos de >
+Personal -- Usuario : tiene cuenta >
+Usuario -- Informe : es responsable de >
 
 @enduml

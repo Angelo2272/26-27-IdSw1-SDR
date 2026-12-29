@@ -14,13 +14,24 @@ package "Gestión de Organismos" {
     usecase eliminarOrganismo as "eliminarOrganismo()"
 }
 
+package "Gestión de Usuarios" {
+    usecase abrirUsuarios as "abrirUsuarios()"
+    usecase crearUsuario as "crearUsuario()"
+    usecase abrirUsuario as "abrirUsuario()"
+    usecase editarUsuario as "editarUsuario()"
+    usecase eliminarUsuario as "eliminarUsuario()"
+}
+
 package "Gestión de Informes" {
     usecase abrirInformes as "abrirInformes()"
     usecase abrirInforme as "abrirInforme()"
+    usecase crearInforme as "crearInforme()"
     usecase generarInforme as "generarInforme()"
     usecase editarInforme as "editarInforme()"
     usecase eliminarInforme as "eliminarInforme()"
     usecase descargarInforme as "descargarInforme()"
+    usecase asignarResponsable as "asignarResponsable()"
+    usecase desasignarResponsable as "desasignarResponsable()"
     usecase filtrarRegistros as "filtrarRegistros()"
 }
 
@@ -30,12 +41,21 @@ abrirOrganismos -- admin
 editarOrganismo -- admin
 eliminarOrganismo -- admin
 
+admin -- abrirUsuarios
+admin -- crearUsuario
+admin -- abrirUsuario
+admin -- editarUsuario
+admin -- eliminarUsuario
+
 admin -- abrirInformes
 admin -- abrirInforme
+admin -- crearInforme
 admin -- generarInforme
 admin -- editarInforme
 admin -- eliminarInforme
 admin -- descargarInforme
+admin -- asignarResponsable
+admin -- desasignarResponsable
 admin -- filtrarRegistros
 
 @enduml

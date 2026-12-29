@@ -23,6 +23,10 @@
 | crearConvocatoria() | Media |
 | crearPersona() | Media |
 | crearOrganismo() | Media |
+| crearUsuario() | Media |
+| crearInforme() | Media |
+| asignarResponsable() | Media |
+| desasignarResponsable() | Media |
 | asignarPersona() | Media |
 | desasignarPersona() | Media |
 | asignarATrabajo() | Media |
@@ -52,3 +56,7 @@
 | abrirOrganismos() | Baja |
 | editarOrganismo() | Baja |
 | eliminarOrganismo() | Baja |
+| abrirUsuarios() | Baja |
+| abrirUsuario() | Baja |
+| editarUsuario() | Baja |
+| eliminarUsuario() | Baja |
