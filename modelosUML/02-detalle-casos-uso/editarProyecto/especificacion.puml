@@ -1,0 +1,40 @@
+@startuml editarProyecto
+
+skinparam linetype polyline
+
+state "PROYECTO_ABIERTO" as ProyectoAbiertoEntrada
+state "PROYECTO_ABIERTO" as ProyectoAbiertoSalida
+
+ProyectoAbiertoEntrada -[#green]-> editarProyecto
+note on link
+<b>Administrador</b> solicita editar proyecto
+end note
+
+state editarProyecto as "editarProyecto()" {
+
+    state " " as PresentandoProyecto
+    state " " as IntroduciendoCambios
+    state " " as PresentandoProyectoActualizado
+
+    [*] -[#green]-> PresentandoProyecto
+    note on link
+    <b>Sistema</b> presenta los datos del proyecto
+    <b>Sistema</b> permite introducir cambios en sus datos
+    end note
+
+    PresentandoProyecto -[#green]-> IntroduciendoCambios
+    note on link
+    <b>Administrador</b> introduce cambios en los datos del proyecto
+    end note
+
+    IntroduciendoCambios -[#green]-> PresentandoProyectoActualizado
+    note on link
+    <b>Sistema</b> presenta los datos actualizados del proyecto
+    end note
+
+    PresentandoProyectoActualizado -[#green]-> [*]
+}
+
+editarProyecto -[#green]-> ProyectoAbiertoSalida
+
+@enduml
