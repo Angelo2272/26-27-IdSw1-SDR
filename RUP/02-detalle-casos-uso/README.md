@@ -47,5 +47,9 @@ Cada caso de uso detallado sigue la política de espejo del repositorio:
 | **`abrirPropuesta()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPropuesta/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPropuesta/README.md) |
 | **`abrirProyectos()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyectos/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyectos/README.md) |
 | **`abrirProyecto()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyecto/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyecto/README.md) |
-
+| **`crearPropuesta()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/crearPropuesta/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/crearPropuesta/README.md) |
+| **`descartarPropuesta()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/descartarPropuesta/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/descartarPropuesta/README.md) |
+| **`entregarPropuesta()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/entregarPropuesta/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/entregarPropuesta/README.md) |
+| **`eliminarPropuesta()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/eliminarPropuesta/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/eliminarPropuesta/README.md) |
+| **`rechazarPropuesta()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/rechazarPropuesta/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/rechazarPropuesta/README.md) |
 </div>

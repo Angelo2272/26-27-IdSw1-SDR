@@ -1,0 +1,53 @@
+@startuml crearPropuesta
+
+skinparam linetype polyline
+
+state PROPUESTAS_ABIERTO
+state PROPUESTA_ABIERTO
+
+PROPUESTAS_ABIERTO -[#green]-> crearPropuesta
+note on link
+<b>Administrador</b> solicita crear propuesta
+end note
+
+state crearPropuesta as "crearPropuesta()" {
+
+    state " " as IntroduciendoDatos
+
+    [*] -[#green]-> IntroduciendoDatos
+    note on link
+    <b>Sistema</b> presenta el formulario de creación
+    de propuesta
+    • Permite introducir los datos de la propuesta
+    • Permite guardar la propuesta
+    • Permite cancelar la operación
+    end note
+
+    IntroduciendoDatos -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma la creación
+    <b>Sistema</b> valida los datos introducidos
+    y registra la nueva propuesta
+    end note
+
+    IntroduciendoDatos -[#red]-> [*]
+    note on link
+    <b>Administrador</b> cancela la operación
+    <b>Sistema</b> descarta los datos introducidos
+    sin crear la propuesta
+    end note
+}
+
+crearPropuesta -[#green]-> PROPUESTA_ABIERTO
+note on link
+Propuesta creada correctamente
+en estado ExpresionDeInteres
+end note
+
+crearPropuesta -[#red]-> PROPUESTAS_ABIERTO
+note on link
+Cancelación o error de validación
+La propuesta no se registra
+end note
+
+@enduml
