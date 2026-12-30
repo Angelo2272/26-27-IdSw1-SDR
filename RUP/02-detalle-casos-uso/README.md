@@ -37,5 +37,11 @@ Cada caso de uso detallado sigue la política de espejo del repositorio:
 | **`abrirPropuesta()`** | Convocatorias y Propuestas | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPropuesta/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPropuesta/README.md) |
 | **`abrirProyectos()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyectos/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyectos/README.md) |
 | **`abrirProyecto()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirProyecto/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirProyecto/README.md) |
+| **`editarProyecto()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/editarProyecto/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/editarProyecto/README.md) |
+| **`eliminarProyecto()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/eliminarProyecto/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/eliminarProyecto/README.md) |
+| **`finalizarProyecto()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/finalizarProyecto/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/finalizarProyecto/README.md) |
+| **`desasignarPersona()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/desasignarPersona/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/desasignarPersona/README.md) |
+| **`abrirHistorial()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirHistorial/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/abrirHistorial/README.md) |
+| **`asignarPersona()`** | Proyectos | [especificacion.puml](/modelosUML/02-detalle-casos-uso/asignarPersona/especificacion.puml) | *Pendiente* | [Ver ficha](/RUP/02-detalle-casos-uso/asignarPersona/README.md) |
 
 </div>

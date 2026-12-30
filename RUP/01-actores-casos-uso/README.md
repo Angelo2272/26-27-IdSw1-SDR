@@ -51,7 +51,7 @@
 | | `Administrador` | Gestión de Convocatorias | `abrirConvocatoria()`, `abrirConvocatorias()`, `crearConvocatoria()`, `editarConvocatoria()`, `eliminarConvocatoria()` |
 | | `Administrador` | Gestión de Propuestas | `abrirPropuesta()`, `abrirPropuestas()`, `crearPropuesta()`, `editarPropuesta()`, `eliminarPropuesta()`, `asignarPersona()`, `desasignarPersona()`, `concederPropuesta()`, `descartarPropuesta()`, `rechazarPropuesta()`, `entregarPropuesta()` |
 | | `Administrador` | Gestión de Persona | `abrirPersona()`, `abrirPersonas()`, `crearPersona()`, `editarPersona()`, `eliminarPersona()`, `asignarATrabajo()`, `desasignarDeTrabajo()` |
-| **Proyectos** | `Administrador` | Gestión de Proyectos | `abrirProyecto()`, `abrirProyectos()`, `editarProyecto()`, `eliminarProyecto()`, `finalizarProyecto()`, `abrirHistorial()` |
+| **Proyectos** | `Administrador` | Gestión de Proyectos | `abrirProyecto()`, `abrirProyectos()`, `editarProyecto()`, `eliminarProyecto()`, `asignarPersona()`, `desasignarPersona()`, `finalizarProyecto()`, `abrirHistorial()` |
 | **Filtrado e Informes** | `Administrador` | Gestión de Organismos | `crearOrganismo()`, `abrirOrganismo()`, `abrirOrganismos()`, `editarOrganismo()`, `eliminarOrganismo()` |
 | | `Administrador` | Gestión de Informes | `abrirInformes()`, `abrirInforme()`, `generarInforme()`, `editarInforme()`, `eliminarInforme()`, `descargarInforme()`, `filtrarRegistros()` |
 
