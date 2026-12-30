@@ -1,0 +1,47 @@
+@startuml entregarPropuesta
+
+skinparam linetype polyline
+
+state PROPUESTA_ABIERTO
+state PROPUESTA_ENTREGADA
+
+PROPUESTA_ABIERTO -[#green]-> entregarPropuesta
+note on link
+<b>Administrador</b> solicita entregar propuesta
+end note
+
+state entregarPropuesta as "entregarPropuesta()" {
+
+    state " " as ConfirmandoEntrega
+
+    [*] -[#green]-> ConfirmandoEntrega
+    note on link
+<b>Sistema</b> presenta la opción de entregar
+la propuesta a la convocatoria
+    end note
+
+    ConfirmandoEntrega -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma la entrega
+    <b>Sistema</b> registra la propuesta como entregado
+    end note
+
+    ConfirmandoEntrega -[#red]-> [*]
+    note on link
+    <b>Administrador</b> cancela la operación
+    <b>Sistema</b> mantiene la propuesta sin cambios
+    end note
+}
+
+entregarPropuesta -[#green]-> PROPUESTA_ENTREGADA
+note on link
+Propuesta en estado entregado
+end note
+
+entregarPropuesta -[#red]-> PROPUESTA_ABIERTO
+note on link
+La propuesta no está en preparacion
+o no se puede completar la entrega
+end note
+
+@enduml

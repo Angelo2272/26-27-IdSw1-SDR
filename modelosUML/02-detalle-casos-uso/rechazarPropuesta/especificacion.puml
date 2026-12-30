@@ -1,0 +1,42 @@
+@startuml rechazarPropuesta
+
+skinparam linetype polyline
+
+state PROPUESTA_ABIERTO
+state PROPUESTA_RECHAZADA
+
+PROPUESTA_ABIERTO -[#green]-> rechazarPropuesta
+note on link
+<b>Administrador</b> solicita registrar el rechazo
+de la propuesta
+end note
+
+state rechazarPropuesta as "rechazarPropuesta()" {
+
+    state " " as RegistrandoRechazo
+
+    [*] -[#green]-> RegistrandoRechazo
+    note on link
+<b>Sistema</b> presenta la opción de registrar
+el resultado negativo de la evaluación
+    end note
+
+    RegistrandoRechazo -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma el rechazo
+    <b>Sistema</b> cambia el estado a rechazado
+    end note
+}
+
+rechazarPropuesta -[#green]-> PROPUESTA_RECHAZADA
+note on link
+Propuesta en estado rechazado
+end note
+
+rechazarPropuesta -[#red]-> PROPUESTA_ABIERTO
+note on link
+La propuesta no está en evaluacion
+o no se puede registrar el rechazo
+end note
+
+@enduml

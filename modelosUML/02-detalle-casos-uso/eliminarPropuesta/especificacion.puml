@@ -1,0 +1,55 @@
+@startuml eliminarPropuesta
+
+skinparam linetype polyline
+
+state PROPUESTAS_ABIERTO
+state PROPUESTA_ABIERTO
+
+PROPUESTAS_ABIERTO -[#green]-> eliminarPropuesta
+note on link
+<b>Administrador</b> solicita eliminar propuesta
+desde el listado
+end note
+
+PROPUESTA_ABIERTO -[#green]-> eliminarPropuesta
+note on link
+<b>Administrador</b> solicita eliminar propuesta
+desde su detalle
+end note
+
+state eliminarPropuesta as "eliminarPropuesta()" {
+
+    state " " as SolicitandoConfirmacion
+
+    [*] -[#green]-> SolicitandoConfirmacion
+    note on link
+<b>Sistema</b> solicita confirmar la eliminación
+de la propuesta seleccionada
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma la eliminación
+    <b>Sistema</b> elimina la propuesta
+    end note
+
+    SolicitandoConfirmacion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> cancela la operación
+    <b>Sistema</b> mantiene la propuesta
+    end note
+}
+
+eliminarPropuesta -[#green]-> PROPUESTAS_ABIERTO
+note on link
+Propuesta eliminada
+o eliminación cancelada
+end note
+
+eliminarPropuesta -[#red]-> PROPUESTAS_ABIERTO
+note on link
+No se encuentra la propuesta
+o no se puede completar la operación
+end note
+
+@enduml

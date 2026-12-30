@@ -1,0 +1,47 @@
+@startuml descartarPropuesta
+
+skinparam linetype polyline
+
+state PROPUESTA_ABIERTO
+state PROPUESTA_DESCARTADA
+
+PROPUESTA_ABIERTO -[#green]-> descartarPropuesta
+note on link
+<b>Administrador</b> solicita descartar propuesta
+end note
+
+state descartarPropuesta as "descartarPropuesta()" {
+
+    state " " as SolicitandoConfirmacion
+
+    [*] -[#green]-> SolicitandoConfirmacion
+    note on link
+    <b>Sistema</b> presenta la opción de descartar
+    y solicita confirmación
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma el descarte
+    <b>Sistema</b> cambia el estado a descartado
+    end note
+
+    SolicitandoConfirmacion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> cancela la operación
+    <b>Sistema</b> mantiene la propuesta sin cambios
+    end note
+}
+
+descartarPropuesta -[#green]-> PROPUESTA_DESCARTADA
+note on link
+Propuesta en estado descartado
+end note
+
+descartarPropuesta -[#red]-> PROPUESTA_ABIERTO
+note on link
+La propuesta no está en un estado
+que permita descartarla
+end note
+
+@enduml
