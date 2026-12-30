@@ -24,7 +24,7 @@
 | crearPersona() | Media |
 | crearOrganismo() | Media |
 | crearUsuario() | Media |
-| crearInforme() | Media |
+| solicitarInforme() | Media |
 | asignarResponsable() | Media |
 | desasignarResponsable() | Media |
 | asignarPersona() | Media |
