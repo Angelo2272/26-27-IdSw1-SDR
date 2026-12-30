@@ -1,0 +1,75 @@
+@startuml crearConvocatoria
+
+skinparam linetype polyline
+
+state CONVOCATORIAS_ABIERTO
+state CONVOCATORIA_ABIERTO
+state CONVOCATORIAS_ABIERTO_SALIDA as "CONVOCATORIAS_ABIERTO"
+
+CONVOCATORIAS_ABIERTO -[#green]-> crearConvocatoria
+note on link
+<b>Administrador</b> solicita crear convocatoria
+end note
+
+state crearConvocatoria as "crearConvocatoria()" {
+
+    state cEntidad <<choice>>
+    state " " as SolicitandoDatos
+    state cValidacion <<choice>>
+
+    [*] -[#green]-> cEntidad
+    note on link
+    <b>Sistema</b> verifica entidades financieras disponibles
+    end note
+
+    cEntidad -[#green]-> SolicitandoDatos
+    note on link
+    [existen entidades financieras registradas]
+    <b>Sistema</b> presenta formulario de convocatoria
+    • Permite introducir entidad financiera, código de resolución, nombre, ámbito, año y fecha límite
+    • Permite solicitar confirmar creación
+    • Permite solicitar cancelar
+    end note
+
+    cEntidad -[#red]-> [*]
+    note on link
+    [no existen entidades financieras registradas]
+    <b>Sistema</b> presenta aviso de que debe existir al menos una entidad financiera
+    end note
+
+    SolicitandoDatos -[#green]-> cValidacion
+    note on link
+    <b>Administrador</b> introduce datos de la convocatoria
+    <b>Administrador</b> solicita confirmar creación
+    end note
+
+    SolicitandoDatos -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta el listado de convocatorias sin cambios
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [datos obligatorios válidos y código de resolución no duplicado]
+    <b>Sistema</b> presenta datos de la convocatoria creada
+    end note
+
+    cValidacion -[#red]-> SolicitandoDatos
+    note on link
+    [datos incompletos, fecha límite inválida o código de resolución duplicado]
+    <b>Sistema</b> presenta mensaje de datos no válidos
+    end note
+}
+
+crearConvocatoria -[#green]-> CONVOCATORIA_ABIERTO
+note on link
+convocatoria creada
+end note
+
+crearConvocatoria -[#red]-> CONVOCATORIAS_ABIERTO_SALIDA
+note on link
+creación de convocatoria cancelada o no permitida
+end note
+
+@enduml

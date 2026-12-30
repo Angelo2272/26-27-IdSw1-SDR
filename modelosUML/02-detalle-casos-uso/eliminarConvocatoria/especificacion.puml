@@ -1,0 +1,64 @@
+@startuml eliminarConvocatoria
+
+skinparam linetype polyline
+
+state CONVOCATORIAS_ABIERTO
+state CONVOCATORIA_ABIERTO
+state CONVOCATORIAS_ABIERTO_EXITO as "CONVOCATORIAS_ABIERTO"
+state CONVOCATORIAS_ABIERTO_ERROR as "CONVOCATORIAS_ABIERTO"
+
+CONVOCATORIAS_ABIERTO -[#green]-> eliminarConvocatoria
+note on link
+<b>Administrador</b> solicita eliminar convocatoria
+end note
+
+CONVOCATORIA_ABIERTO -[#green]-> eliminarConvocatoria
+
+state eliminarConvocatoria as "eliminarConvocatoria()" {
+
+    state cEliminable <<choice>>
+    state " " as SolicitandoConfirmacion
+
+    [*] -[#green]-> cEliminable
+    note on link
+    <b>Sistema</b> verifica si la convocatoria tiene propuestas asociadas
+    end note
+
+    cEliminable -[#green]-> SolicitandoConfirmacion
+    note on link
+    [la convocatoria no tiene propuestas asociadas]
+    <b>Sistema</b> presenta solicitud de confirmación de eliminación
+    • Permite solicitar confirmar eliminación
+    • Permite solicitar cancelar
+    end note
+
+    cEliminable -[#red]-> [*]
+    note on link
+    [la convocatoria tiene propuestas asociadas]
+    <b>Sistema</b> presenta aviso de que no se puede eliminar una convocatoria con propuestas asociadas
+    end note
+
+    SolicitandoConfirmacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta el listado de convocatorias actualizado
+    end note
+
+    SolicitandoConfirmacion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta la vista anterior sin cambios
+    end note
+}
+
+eliminarConvocatoria -[#green]-> CONVOCATORIAS_ABIERTO_EXITO
+note on link
+convocatoria eliminada
+end note
+
+eliminarConvocatoria -[#red]-> CONVOCATORIAS_ABIERTO_ERROR
+note on link
+eliminación de convocatoria cancelada o no permitida
+end note
+
+@enduml

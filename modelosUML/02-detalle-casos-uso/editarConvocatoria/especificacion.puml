@@ -1,0 +1,62 @@
+@startuml editarConvocatoria
+
+skinparam linetype polyline
+
+state CONVOCATORIA_ABIERTO
+state CONVOCATORIA_ABIERTO_EXITO as "CONVOCATORIA_ABIERTO"
+state CONVOCATORIA_ABIERTO_ERROR as "CONVOCATORIA_ABIERTO"
+
+CONVOCATORIA_ABIERTO -[#green]-> editarConvocatoria
+note on link
+<b>Administrador</b> solicita editar convocatoria
+end note
+
+state editarConvocatoria as "editarConvocatoria()" {
+
+    state " " as SolicitandoDatos
+    state cValidacion <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta formulario con los datos actuales de la convocatoria
+    • Permite introducir entidad financiera, código de resolución, nombre, ámbito, año y fecha límite
+    • Permite solicitar confirmar edición
+    • Permite solicitar cancelar
+    end note
+
+    SolicitandoDatos -[#green]-> cValidacion
+    note on link
+    <b>Administrador</b> introduce modificaciones de la convocatoria
+    <b>Administrador</b> solicita confirmar edición
+    end note
+
+    SolicitandoDatos -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    <b>Sistema</b> presenta los datos de la convocatoria sin cambios
+    end note
+
+    cValidacion -[#green]-> [*]
+    note on link
+    [datos obligatorios válidos y código de resolución no duplicado]
+    <b>Sistema</b> presenta los datos de la convocatoria actualizados
+    end note
+
+    cValidacion -[#red]-> SolicitandoDatos
+    note on link
+    [datos incompletos, fecha límite inválida o código de resolución duplicado]
+    <b>Sistema</b> presenta mensaje de datos no válidos
+    end note
+}
+
+editarConvocatoria -[#green]-> CONVOCATORIA_ABIERTO_EXITO
+note on link
+convocatoria editada
+end note
+
+editarConvocatoria -[#red]-> CONVOCATORIA_ABIERTO_ERROR
+note on link
+edición de convocatoria cancelada o no permitida
+end note
+
+@enduml
