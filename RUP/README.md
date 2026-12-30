@@ -44,9 +44,9 @@ Matriz de trazabilidad caso por caso sincronizada con [01-actores-casos-uso/](/R
 | **`cerrarSesion()`** | `Administrador` | Convocatorias y Propuestas · Acceso al Sistema | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`abrirConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirConvocatoria/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirConvocatoria/README.md) | *Pendiente* |
 | **`abrirConvocatorias()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirConvocatorias/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirConvocatorias/README.md) | *Pendiente* |
-| **`crearConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Media | *Pendiente* | *Pendiente* | *Pendiente* |
-| **`editarConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
-| **`eliminarConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`crearConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Media | [especificacion.puml](/modelosUML/02-detalle-casos-uso/crearConvocatoria/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/crearConvocatoria/README.md) | *Pendiente* |
+| **`editarConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/editarConvocatoria/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/editarConvocatoria/README.md) | *Pendiente* |
+| **`eliminarConvocatoria()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Convocatorias | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/eliminarConvocatoria/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/eliminarConvocatoria/README.md) | *Pendiente* |
 | **`abrirPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Alta | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPropuesta/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPropuesta/README.md) | *Pendiente* |
 | **`abrirPropuestas()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Alta | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirPropuestas/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirPropuestas/README.md) | *Pendiente* |
 | **`crearPropuesta()`** | `Administrador` | Convocatorias y Propuestas · Gestión de Propuestas | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
@@ -76,12 +76,20 @@ Matriz de trazabilidad caso por caso sincronizada con [01-actores-casos-uso/](/R
 | **`abrirOrganismos()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirOrganismos/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirOrganismos/README.md) | *Pendiente* |
 | **`editarOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`eliminarOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirUsuarios()`** | `Administrador` | Filtrado e Informes · Gestión de Usuarios | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`crearUsuario()`** | `Administrador` | Filtrado e Informes · Gestión de Usuarios | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`abrirUsuario()`** | `Administrador` | Filtrado e Informes · Gestión de Usuarios | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`editarUsuario()`** | `Administrador` | Filtrado e Informes · Gestión de Usuarios | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`eliminarUsuario()`** | `Administrador` | Filtrado e Informes · Gestión de Usuarios | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`abrirInformes()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirInformes/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirInformes/README.md) | *Pendiente* |
 | **`abrirInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirInforme/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirInforme/README.md) | *Pendiente* |
+| **`solicitarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`generarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`editarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`eliminarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`descargarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`asignarResponsable()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`desasignarResponsable()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`filtrarRegistros()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
 
 </div>
