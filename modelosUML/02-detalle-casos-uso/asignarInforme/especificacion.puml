@@ -64,7 +64,6 @@ state asignarInforme as "asignarInforme()" {
     [informe introducido válido y no asignado previamente al organismo]
     <b>Sistema</b> presenta los informes asignados al organismo actualizados
     • Permite solicitar asignar informe
-    • Permite solicitar desasignar informe
     • Permite solicitar abrir organismo
     end note
 

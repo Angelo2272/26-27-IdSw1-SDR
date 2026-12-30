@@ -42,8 +42,11 @@ state eliminarOrganismo as "eliminarOrganismo()" {
     ConfirmandoEliminacion -[#green]-> [*]
     note on link
     <b>Administrador</b> solicita confirmar eliminación
-    <b>Sistema</b> presenta confirmación de eliminación del organismo
-    (o el listado de organismos actualizado)
+    <b>Sistema</b> presenta el listado de organismos actualizado
+    • Permite solicitar abrir organismo
+    • Permite solicitar crear organismo
+    • Permite solicitar eliminar organismo
+    • Permite solicitar completar gestión
     end note
 
     ConfirmandoEliminacion -[#red]-> [*]
@@ -61,11 +64,6 @@ end note
 eliminarOrganismo -[#red]-> ORGANISMOS_ABIERTO_SALIDA
 note on link
 eliminación cancelada o no permitida
-end note
-
-eliminarOrganismo -[#green]-> ORGANISMO_ABIERTO_SALIDA
-note on link
-eliminación completada
 end note
 
 eliminarOrganismo -[#red]-> ORGANISMO_ABIERTO_SALIDA

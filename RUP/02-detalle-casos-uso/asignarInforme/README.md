@@ -37,7 +37,7 @@
 Permite al `Administrador` vincular un informe a un organismo externo desde la ficha del organismo o desde su vista de informes asignados (asignación bidireccional acordada en la [Sesión 02](/documentos/sesiones/sesion02.md)).
 
 * **Precondición:** El `Administrador` se encuentra en `ORGANISMO_ABIERTO` o en `ORGANISMO_INFORME_ABIERTO`.
-* **Postcondición (éxito):** El sistema transiciona a `ORGANISMO_INFORME_ABIERTO` (o permanece en él) presentando los informes asignados al organismo actualizados y habilitando nuevas asignaciones, desasignaciones o el retorno a la ficha del organismo.
+* **Postcondición (éxito):** El sistema transiciona a `ORGANISMO_INFORME_ABIERTO` (o permanece en él) presentando los informes asignados al organismo actualizados y habilitando nuevas asignaciones o el retorno a la ficha del organismo.
 * **Postcondición (alternativo / excepción):** Si el informe introducido no es válido o ya está asignado al organismo, el sistema presenta el mensaje correspondiente y vuelve a permitir introducir el informe (o cancelar) sin abandonar el caso de uso. Si no existen informes disponibles para asignar o el `Administrador` solicita cancelar, el sistema retorna al estado de origen (`ORGANISMO_ABIERTO` u `ORGANISMO_INFORME_ABIERTO`) sin cambios.
 * **Reglas de negocio:**
   * Relación según el Modelo del Dominio (`diagrama-de-clases-formal.puml`): `OrganismoExterno "1" -- "0..*" Informe : solicita >`.

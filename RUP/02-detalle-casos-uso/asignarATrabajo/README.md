@@ -37,7 +37,7 @@
 Permite al `Administrador` vincular una persona a una propuesta o proyecto compatible con su rol desde la ficha de la persona o desde su vista de trabajos asignados (asignación bidireccional acordada en la [Sesión 02](/documentos/sesiones/sesion02.md)).
 
 * **Precondición:** El `Administrador` se encuentra en `PERSONA_ABIERTO` o en `PERSONA_TRABAJO_ABIERTO`.
-* **Postcondición (éxito):** El sistema transiciona a `PERSONA_TRABAJO_ABIERTO` (o permanece en él) presentando los trabajos asignados actualizados y habilitando nuevas asignaciones, desasignaciones o el retorno a la ficha de la persona.
+* **Postcondición (éxito):** El sistema transiciona a `PERSONA_TRABAJO_ABIERTO` (o permanece en él) presentando los trabajos asignados actualizados y habilitando nuevas asignaciones o el retorno a la ficha de la persona.
 * **Postcondición (alternativo / excepción):** Si la persona está `Desvinculado`, no existen trabajos compatibles disponibles, el trabajo introducido no es válido / ya está asignado o se cancela la operación, el sistema muestra el aviso correspondiente (si aplica) y retorna al estado de origen (`PERSONA_ABIERTO` o `PERSONA_TRABAJO_ABIERTO`) sin cambios.
 * **Reglas de negocio:**
   * Compatibilidad según el Modelo del Dominio (`diagrama-de-clases-formal.puml`):

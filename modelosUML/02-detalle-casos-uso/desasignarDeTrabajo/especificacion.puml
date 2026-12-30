@@ -3,16 +3,12 @@
 skinparam linetype polyline
 
 state PERSONA_ABIERTO
-state PERSONA_TRABAJO_ABIERTO
 state PERSONA_ABIERTO_SALIDA as "PERSONA_ABIERTO"
-state PERSONA_TRABAJO_ABIERTO_SALIDA as "PERSONA_TRABAJO_ABIERTO"
 
 PERSONA_ABIERTO -[#green]-> desasignarDeTrabajo
 note on link
 <b>Administrador</b> solicita desasignar persona de trabajo
 end note
-
-PERSONA_TRABAJO_ABIERTO -[#green]-> desasignarDeTrabajo
 
 state desasignarDeTrabajo as "desasignarDeTrabajo()" {
 
@@ -49,7 +45,7 @@ state desasignarDeTrabajo as "desasignarDeTrabajo()" {
     SolicitandoTrabajoAsignado -[#red]-> [*]
     note on link
     <b>Administrador</b> solicita cancelar
-    <b>Sistema</b> presenta la vista anterior sin cambios
+    <b>Sistema</b> presenta la persona sin cambios
     end note
 
     cDesasignacion -[#green]-> [*]
@@ -75,16 +71,6 @@ desasignación completada
 end note
 
 desasignarDeTrabajo -[#red]-> PERSONA_ABIERTO_SALIDA
-note on link
-desasignación cancelada o no permitida
-end note
-
-desasignarDeTrabajo -[#green]-> PERSONA_TRABAJO_ABIERTO_SALIDA
-note on link
-desasignación completada
-end note
-
-desasignarDeTrabajo -[#red]-> PERSONA_TRABAJO_ABIERTO_SALIDA
 note on link
 desasignación cancelada o no permitida
 end note

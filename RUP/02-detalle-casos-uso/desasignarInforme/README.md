@@ -34,11 +34,11 @@
 
 ## 3. Notas y Contrato
 
-Permite al `Administrador` desvincular un informe asignado a un organismo externo desde la ficha del organismo o desde su vista de informes asignados (desasignación bidireccional acordada en la [Sesión 02](/documentos/sesiones/sesion02.md)).
+Permite al `Administrador` desvincular un informe asignado a un organismo externo desde la ficha del organismo (desasignación bidireccional acordada en la [Sesión 02](/documentos/sesiones/sesion02.md)).
 
-* **Precondición:** El `Administrador` se encuentra en `ORGANISMO_ABIERTO` o en `ORGANISMO_INFORME_ABIERTO`.
-* **Postcondición (éxito):** El sistema permanece en el estado de origen (`ORGANISMO_ABIERTO` u `ORGANISMO_INFORME_ABIERTO`) presentando los informes del organismo actualizados tras la desasignación.
-* **Postcondición (alternativo / excepción):** Si el informe introducido no es válido o ya se encuentra en estado `Entregado`, el sistema presenta el aviso correspondiente y vuelve a permitir introducir el informe (o cancelar) sin abandonar el caso de uso. Si el organismo no tiene informes asignados o el `Administrador` solicita cancelar, el sistema permanece en el estado de origen sin cambios.
+* **Precondición:** El `Administrador` se encuentra en `ORGANISMO_ABIERTO`.
+* **Postcondición (éxito):** El sistema permanece en `ORGANISMO_ABIERTO` presentando los informes del organismo actualizados tras la desasignación.
+* **Postcondición (alternativo / excepción):** Si el informe introducido no es válido o ya se encuentra en estado `Entregado`, el sistema presenta el aviso correspondiente y vuelve a permitir introducir el informe (o cancelar) sin abandonar el caso de uso. Si el organismo no tiene informes asignados o el `Administrador` solicita cancelar, el sistema permanece en `ORGANISMO_ABIERTO` sin cambios.
 * **Reglas de negocio:**
   * No se permite desasignar informes que ya se encuentren en estado `Entregado` ([diagrama de estados del informe](/modelosUML/00-modelo-del-dominio/diagrama-de-estados-informe.puml)) para preservar la trazabilidad histórica.
-  * Coherente con las transiciones `ORGANISMO_ABIERTO --> ORGANISMO_ABIERTO : desasignarInforme()` y `ORGANISMO_INFORME_ABIERTO --> ORGANISMO_INFORME_ABIERTO : desasignarInforme()` del [Diagrama de Contexto](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml).
+  * Coherente con la transición `ORGANISMO_ABIERTO --> ORGANISMO_ABIERTO : desasignarInforme()` del [Diagrama de Contexto](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml).

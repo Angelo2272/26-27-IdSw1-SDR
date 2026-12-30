@@ -51,8 +51,12 @@ state eliminarPersona as "eliminarPersona()" {
     ConfirmandoBaja -[#green]-> [*]
     note on link
     <b>Administrador</b> solicita confirmar eliminación
-    <b>Sistema</b> presenta la persona en estado Desvinculado
-    (o el listado de personas actualizado)
+    <b>Sistema</b> presenta el listado de personas actualizado
+    (con la persona en estado Desvinculado)
+    • Permite solicitar abrir persona
+    • Permite solicitar crear persona
+    • Permite solicitar eliminar persona
+    • Permite solicitar completar gestión
     end note
 
     ConfirmandoBaja -[#red]-> [*]
@@ -70,11 +74,6 @@ end note
 eliminarPersona -[#red]-> PERSONAS_ABIERTO_SALIDA
 note on link
 eliminación cancelada o no permitida
-end note
-
-eliminarPersona -[#green]-> PERSONA_ABIERTO_SALIDA
-note on link
-eliminación completada
 end note
 
 eliminarPersona -[#red]-> PERSONA_ABIERTO_SALIDA

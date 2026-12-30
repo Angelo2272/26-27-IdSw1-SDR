@@ -62,7 +62,6 @@ state asignarATrabajo as "asignarATrabajo()" {
     [trabajo introducido válido, activo y no asignado previamente]
     <b>Sistema</b> presenta los trabajos asignados a la persona actualizados
     • Permite solicitar asignar a trabajo
-    • Permite solicitar desasignar de trabajo
     • Permite solicitar abrir persona
     end note
 

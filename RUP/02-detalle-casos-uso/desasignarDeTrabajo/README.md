@@ -34,11 +34,11 @@
 
 ## 3. Notas y Contrato
 
-Permite al `Administrador` desvincular una persona de una propuesta o proyecto asignado desde la ficha de la persona o desde su vista de trabajos asignados (desasignación bidireccional acordada en la [Sesión 02](/documentos/sesiones/sesion02.md)).
+Permite al `Administrador` desvincular una persona de una propuesta o proyecto asignado desde la ficha de la persona (desasignación bidireccional acordada en la [Sesión 02](/documentos/sesiones/sesion02.md)).
 
-* **Precondición:** El `Administrador` se encuentra en `PERSONA_ABIERTO` o en `PERSONA_TRABAJO_ABIERTO`.
-* **Postcondición (éxito):** El sistema permanece en el estado de origen (`PERSONA_ABIERTO` o `PERSONA_TRABAJO_ABIERTO`) presentando los trabajos asignados a la persona actualizados tras la desasignación.
-* **Postcondición (alternativo / excepción):** Si la persona no tiene trabajos asignados, el trabajo quedaría sin el responsable mínimo exigido por el Modelo del Dominio o el `Administrador` cancela la operación, el sistema presenta el aviso correspondiente (si aplica) y permanece en el estado de origen sin cambios.
+* **Precondición:** El `Administrador` se encuentra en `PERSONA_ABIERTO`.
+* **Postcondición (éxito):** El sistema permanece en `PERSONA_ABIERTO` presentando los trabajos asignados a la persona actualizados tras la desasignación.
+* **Postcondición (alternativo / excepción):** Si la persona no tiene trabajos asignados, el trabajo quedaría sin el responsable mínimo exigido por el Modelo del Dominio o el `Administrador` cancela la operación, el sistema presenta el aviso correspondiente (si aplica) y permanece en `PERSONA_ABIERTO` sin cambios.
 * **Reglas de negocio:**
   * Debe respetarse la cardinalidad mínima definida en `diagrama-de-clases-formal.puml`:
     * Toda `Propuesta` debe conservar `1` `GestorDePropuesta` y al menos `1` `Investigador` (`1..*`).

@@ -37,9 +37,9 @@
 Permite al `Administrador` aplicar la baja lógica de una persona registrada (cambiando su estado laboral a `Desvinculado`), preservando su historial en el sistema conforme a la regla de negocio acordada en la [Sesión 02](/documentos/sesiones/sesion02.md).
 
 * **Precondición:** El `Administrador` se encuentra en el listado general `PERSONAS_ABIERTO` o en el detalle de la persona `PERSONA_ABIERTO`.
-* **Postcondición (éxito):** El sistema actualiza el estado de la persona a `Desvinculado` y permanece en el estado de origen (`PERSONAS_ABIERTO` o `PERSONA_ABIERTO`) presentando la vista actualizada.
+* **Postcondición (éxito):** El sistema actualiza el estado de la persona a `Desvinculado` y transiciona a (o permanece en) `PERSONAS_ABIERTO` presentando el listado de personas actualizado.
 * **Postcondición (alternativo / excepción):** Si la persona ya se encuentra `Desvinculado`, mantiene trabajos activos bloqueantes o el `Administrador` cancela la confirmación, el sistema presenta el aviso correspondiente (si aplica) y retorna al estado de origen sin cambios.
 * **Reglas de negocio:**
   * Una persona no se elimina físicamente de forma ordinaria: se conserva su registro histórico cambiando su `estado` a `Desvinculado` (`Activo`, `De baja` o `Desvinculado`).
   * Si la persona participa en propuestas o proyectos activos que impiden su desvinculación, dichos trabajos deben reasignarse o desasignarse previamente.
-  * Coherente con las transiciones `PERSONAS_ABIERTO --> PERSONAS_ABIERTO : eliminarPersona()` y `PERSONA_ABIERTO --> PERSONA_ABIERTO : eliminarPersona()` del [Diagrama de Contexto](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml).
+  * Coherente con las transiciones `PERSONAS_ABIERTO --> PERSONAS_ABIERTO : eliminarPersona()` y `PERSONA_ABIERTO --> PERSONAS_ABIERTO : eliminarPersona()` del [Diagrama de Contexto](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml).

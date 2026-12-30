@@ -3,16 +3,12 @@
 skinparam linetype polyline
 
 state ORGANISMO_ABIERTO
-state ORGANISMO_INFORME_ABIERTO
 state ORGANISMO_ABIERTO_SALIDA as "ORGANISMO_ABIERTO"
-state ORGANISMO_INFORME_ABIERTO_SALIDA as "ORGANISMO_INFORME_ABIERTO"
 
 ORGANISMO_ABIERTO -[#green]-> desasignarInforme
 note on link
 <b>Administrador</b> solicita desasignar informe
 end note
-
-ORGANISMO_INFORME_ABIERTO -[#green]-> desasignarInforme
 
 state desasignarInforme as "desasignarInforme()" {
 
@@ -54,7 +50,7 @@ state desasignarInforme as "desasignarInforme()" {
     SolicitandoInformeAsignado -[#red]-> [*]
     note on link
     <b>Administrador</b> solicita cancelar
-    <b>Sistema</b> presenta la vista anterior sin cambios
+    <b>Sistema</b> presenta el organismo sin cambios
     end note
 
     cDesasignacion -[#green]-> [*]
@@ -78,16 +74,6 @@ desasignación completada
 end note
 
 desasignarInforme -[#red]-> ORGANISMO_ABIERTO_SALIDA
-note on link
-desasignación cancelada o no permitida
-end note
-
-desasignarInforme -[#green]-> ORGANISMO_INFORME_ABIERTO_SALIDA
-note on link
-desasignación completada
-end note
-
-desasignarInforme -[#red]-> ORGANISMO_INFORME_ABIERTO_SALIDA
 note on link
 desasignación cancelada o no permitida
 end note

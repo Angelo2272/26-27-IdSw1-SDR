@@ -37,8 +37,8 @@
 Permite al `Administrador` eliminar un `OrganismoExterno` registrado cuando no mantiene convocatorias, proyectos ni informes asociados en el sistema.
 
 * **Precondición:** El `Administrador` se encuentra en el listado general `ORGANISMOS_ABIERTO` o en el detalle del organismo `ORGANISMO_ABIERTO`.
-* **Postcondición (éxito):** El sistema elimina el organismo y permanece en el estado de origen (`ORGANISMOS_ABIERTO` o `ORGANISMO_ABIERTO`) presentando la vista actualizada.
+* **Postcondición (éxito):** El sistema elimina el organismo y transiciona a (o permanece en) `ORGANISMOS_ABIERTO` presentando el listado de organismos actualizado.
 * **Postcondición (alternativo / excepción):** Si el organismo mantiene convocatorias, proyectos o informes asociados, o el `Administrador` cancela la confirmación, el sistema presenta el aviso correspondiente (si aplica) y retorna al estado de origen sin cambios.
 * **Reglas de negocio:**
   * Conforme al Modelo del Dominio (`diagrama-de-clases-formal.puml`), solo puede eliminarse un organismo que no mantenga asociaciones con `Convocatoria` (`1 — 1..*`), `Proyecto` (`1..* — 0..*`) ni `Informe` (`1 — 0..*`).
-  * Coherente con las transiciones `ORGANISMOS_ABIERTO --> ORGANISMOS_ABIERTO : eliminarOrganismo()` y `ORGANISMO_ABIERTO --> ORGANISMO_ABIERTO : eliminarOrganismo()` del [Diagrama de Contexto](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml).
+  * Coherente con las transiciones `ORGANISMOS_ABIERTO --> ORGANISMOS_ABIERTO : eliminarOrganismo()` y `ORGANISMO_ABIERTO --> ORGANISMOS_ABIERTO : eliminarOrganismo()` del [Diagrama de Contexto](/modelosUML/01-actores-casos-uso/diagrama-de-contexto.puml).
