@@ -1,0 +1,73 @@
+@startuml editarPropuesta
+
+skinparam linetype polyline
+skinparam state {
+  BackgroundColor<<choice>> #FEE2E2
+  BorderColor<<choice>> #DC2626
+}
+
+state "PROPUESTA_ABIERTO" as PropuestaAbiertaEntrada
+state "PROPUESTA_ABIERTO" as PropuestaAbiertaSalida
+
+PropuestaAbiertaEntrada -[#green]-> editarPropuesta
+note on link
+<b>Administrador</b> solicita editar la propuesta abierta
+end note
+
+state editarPropuesta as "editarPropuesta()" {
+    state "Presentando datos editables" as Datos
+    state "Introduciendo cambios" as Cambios
+    state "Validando propuesta" as Validando
+    state "¿Datos válidos?" as Valida <<choice>>
+    state "Presentando propuesta actualizada" as Actualizada
+    state "Mostrando errores" as Error
+    state "¿Cancelar edición?" as Cancelar <<choice>>
+
+    [*] -[#green]-> Datos
+    note on link
+    <b>Sistema</b> presenta información de la propuesta
+    end note
+    Datos -[#green]-> Cambios
+    note on link
+    <b>Administrador</b> introduce cambios en uno o más atributos permitidos
+    end note
+    Cambios -[#green]-> Validando
+    note on link
+    <b>Administrador</b> solicita aplicar los cambios
+    end note
+    Validando --> Valida
+    note on link
+    <b>Sistema</b> presenta el resultado de validar campos obligatorios, formatos y coherencia de fechas
+    end note
+    Valida -[#green]-> Actualizada
+    note on link
+    <b>Sistema</b> presenta la propuesta actualizada
+    end note
+    Valida -[#red]-> Error
+    note on link
+    <b>Sistema</b> presenta los campos inválidos
+    <b>Sistema</b> permite introducir valores corregidos
+    end note
+    Error --> Cambios
+    note on link
+    <b>Administrador</b> introduce valores corregidos
+    end note
+    Datos --> Cancelar
+    note on link
+    <b>Administrador</b> solicita cancelar la edición
+    end note
+    Cambios --> Cancelar
+    note on link
+    <b>Administrador</b> solicita cancelar la edición
+    end note
+    Cancelar -[#red]-> Datos : [seguir] continúa edición
+    Cancelar -[#red]-> [*] : [confirmar] descarta cambios
+    Actualizada -[#green]-> [*]
+}
+
+editarPropuesta -[#green]-> PropuestaAbiertaSalida
+note on link
+<b>Sistema</b> presenta la ficha de la propuesta
+end note
+
+@enduml
