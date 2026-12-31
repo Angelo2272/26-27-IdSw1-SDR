@@ -1,40 +1,85 @@
 @startuml desasignarPersona
 
 skinparam linetype polyline
+skinparam state {
+  BackgroundColor<<choice>> #FEE2E2
+  BorderColor<<choice>> #DC2626
+}
 
 state "PROYECTO_ABIERTO" as ProyectoAbiertoEntrada
-state "PROYECTO_ABIERTO" as ProyectoAbiertoSalida
+state "PROPUESTA_ABIERTO" as PropuestaAbiertaEntrada
+state "TRABAJO_PERSONA_ABIERTO" as TrabajoPersonaEntrada
+state "PROYECTO_ABIERTO" as ProyectoSalida
+state "PROPUESTA_ABIERTO" as PropuestaSalida
 
 ProyectoAbiertoEntrada -[#green]-> desasignarPersona
 note on link
-<b>Administrador</b> solicita desasignar persona
+<b>Administrador</b> solicita desasignar una persona del proyecto
+end note
+PropuestaAbiertaEntrada -[#green]-> desasignarPersona
+note on link
+<b>Administrador</b> solicita desasignar una persona de la propuesta
+end note
+TrabajoPersonaEntrada -[#green]-> desasignarPersona
+note on link
+<b>Administrador</b> solicita desasignar una persona
 end note
 
 state desasignarPersona as "desasignarPersona()" {
-
-    state " " as PresentandoPersonal
-    state " " as SolicitandoDesasignacion
-    state " " as PresentandoPersonalActualizado
+    state "Presentando personal asociado y roles" as PresentandoPersonal
+    state "Seleccionando persona" as Seleccionando
+    state "¿Confirmar desasignación?" as Confirmacion <<choice>>
+    state "Validando multiplicidad" as Validando
+    state "¿Cumple mínimo de rol?" as Valida <<choice>>
+    state "Presentando personal actualizado" as Actualizado
+    state "Mostrando restricción" as Error
 
     [*] -[#green]-> PresentandoPersonal
     note on link
-    <b>Sistema</b> presenta el personal asociado al proyecto
-    <b>Sistema</b> permite solicitar desasignar una persona
+    <b>Sistema</b> presenta el personal asociado al trabajo y sus roles
     end note
-
-    PresentandoPersonal -[#green]-> SolicitandoDesasignacion
+    PresentandoPersonal -[#green]-> Seleccionando
     note on link
-    <b>Administrador</b> solicita desasignar una persona identificada
+    <b>Administrador</b> introduce la selección de la persona que solicita desasignar
     end note
-
-    SolicitandoDesasignacion -[#green]-> PresentandoPersonalActualizado
+    Seleccionando --> Confirmacion
     note on link
-    <b>Sistema</b> presenta el personal asociado al proyecto sin la persona desasignada
+    <b>Sistema</b> presenta confirmación para desasignar a la persona
     end note
-
-    PresentandoPersonalActualizado -[#green]-> [*]
+    Confirmacion -[#green]-> Validando
+    note on link
+    <b>Administrador</b> solicita desasignar a la persona
+    end note
+    Confirmacion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar la desasignación
+    end note
+    Validando --> Valida
+    note on link
+    <b>Sistema</b> presenta el resultado de validar el rol y las asociaciones restantes
+    end note
+    Valida -[#green]-> Actualizado
+    note on link
+    <b>Sistema</b> presenta el personal asociado actualizado
+    end note
+    Valida -[#red]-> Error
+    note on link
+    <b>Sistema</b> presenta la restricción: debe permanecer al menos un investigador y un gestor del rol requerido
+    end note
+    Error --> PresentandoPersonal
+    note on link
+    <b>Administrador</b> solicita volver a la lista de personas asociadas
+    end note
+    Actualizado -[#green]-> [*]
 }
 
 desasignarPersona -[#green]-> ProyectoAbiertoSalida
+note on link
+<b>Sistema</b> presenta el proyecto con el personal actualizado
+end note
+desasignarPersona -[#green]-> PropuestaSalida
+note on link
+<b>Sistema</b> presenta la propuesta con el personal actualizado
+end note
 
 @enduml

@@ -1,46 +1,104 @@
 @startuml asignarPersona
 
 skinparam linetype polyline
+skinparam state {
+  BackgroundColor<<choice>> #FEE2E2
+  BorderColor<<choice>> #DC2626
+}
 
 state "PROYECTO_ABIERTO" as ProyectoAbiertoEntrada
+state "PROPUESTA_ABIERTO" as PropuestaAbiertaEntrada
 state "TRABAJO_PERSONA_ABIERTO" as TrabajoPersonaEntrada
 state "TRABAJO_PERSONA_ABIERTO" as TrabajoPersonaSalida
+state "PROYECTO_ABIERTO" as ProyectoSalida
+state "PROPUESTA_ABIERTO" as PropuestaSalida
 
 ProyectoAbiertoEntrada -[#green]-> asignarPersona
 note on link
-<b>Administrador</b> solicita asignar persona
+<b>Administrador</b> solicita asignar una persona al proyecto
 end note
-
+PropuestaAbiertaEntrada -[#green]-> asignarPersona
+note on link
+<b>Administrador</b> solicita asignar una persona a la propuesta
+end note
 TrabajoPersonaEntrada -[#green]-> asignarPersona
 note on link
 <b>Administrador</b> solicita introducir otra persona
 end note
 
 state asignarPersona as "asignarPersona()" {
-
-    state " " as PresentandoPersonal
-    state " " as IntroduciendoDatosPersona
-    state " " as PresentandoAsignacion
+    state "Presentando personal y roles" as PresentandoPersonal
+    state "Introduciendo persona y rol" as IntroduciendoDatos
+    state "Validando asignación" as Validando
+    state "¿Datos y reglas válidos?" as Valida <<choice>>
+    state "Presentando personal actualizado" as PresentandoAsignacion
+    state "Mostrando errores" as Error
+    state "¿Cancelar?" as Cancelar <<choice>>
+    state "Confirmación de cancelación" as ConfirmarCancelacion
 
     [*] -[#green]-> PresentandoPersonal
     note on link
-    <b>Sistema</b> presenta el personal registrado en el sistema
-    <b>Sistema</b> permite introducir los datos identificativos de la persona a asociar
+    <b>Sistema</b> presenta el personal activo registrado
+    <b>Sistema</b> presenta los roles disponibles y los cupos de asignación
+    <b>Sistema</b> permite introducir datos identificativos de otra persona
     end note
-
-    PresentandoPersonal -[#green]-> IntroduciendoDatosPersona
+    PresentandoPersonal -[#green]-> IntroduciendoDatos
     note on link
-    <b>Administrador</b> introduce los datos identificativos de la persona
+    <b>Administrador</b> introduce la selección de una persona existente o datos identificativos y rol de otra persona
     end note
-
-    IntroduciendoDatosPersona -[#green]-> PresentandoAsignacion
+    IntroduciendoDatos -[#green]-> Validando
     note on link
-    <b>Sistema</b> presenta el personal asociado al proyecto
+    <b>Administrador</b> solicita asociar la persona seleccionada al trabajo
     end note
-
+    Validando --> Valida
+    note on link
+    <b>Sistema</b> presenta el resultado de validar identidad, estado activo, duplicados, rol y multiplicidad
+    end note
+    Valida -[#green]-> PresentandoAsignacion
+    note on link
+    <b>Sistema</b> presenta la asociación realizada
+    end note
+    Valida -[#red]-> Error
+    note on link
+    <b>Sistema</b> presenta los errores de asignación y los datos que requieren corrección
+    <b>Sistema</b> permite introducir datos corregidos
+    end note
+    Error --> IntroduciendoDatos
+    note on link
+    <b>Administrador</b> introduce los datos corregidos
+    end note
+    Error --> Cancelar
+    note on link
+    <b>Administrador</b> solicita cancelar la asignación
+    end note
+    PresentandoPersonal --> Cancelar
+    note on link
+    <b>Administrador</b> solicita cancelar la asignación
+    end note
+    IntroduciendoDatos --> Cancelar
+    note on link
+    <b>Administrador</b> solicita cancelar la asignación
+    end note
+    Cancelar -[#red]-> ConfirmarCancelacion
+    note on link
+    <b>Sistema</b> presenta la confirmación de cancelación
+    end note
+    ConfirmarCancelacion -[#red]-> PresentandoPersonal : [seguir] vuelve al formulario
+    ConfirmarCancelacion -[#red]-> [*] : [confirmar] descarta cambios
     PresentandoAsignacion -[#green]-> [*]
 }
 
 asignarPersona -[#green]-> TrabajoPersonaSalida
+note on link
+<b>Sistema</b> presenta el personal asociado al proyecto o propuesta
+end note
+asignarPersona -[#red]-> ProyectoSalida
+note on link
+<b>Sistema</b> presenta el proyecto sin cambios
+end note
+asignarPersona -[#red]-> PropuestaSalida
+note on link
+<b>Sistema</b> presenta la propuesta sin cambios
+end note
 
 @enduml
