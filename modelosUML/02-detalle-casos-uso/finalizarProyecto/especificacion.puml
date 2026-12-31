@@ -1,27 +1,65 @@
 @startuml finalizarProyecto
 
 skinparam linetype polyline
+skinparam state {
+  BackgroundColor<<choice>> #FEE2E2
+  BorderColor<<choice>> #DC2626
+}
 
 state "PROYECTO_ABIERTO" as ProyectoAbiertoEntrada
 state "PROYECTO_ABIERTO" as ProyectoAbiertoSalida
 
 ProyectoAbiertoEntrada -[#green]-> finalizarProyecto
 note on link
-<b>Administrador</b> solicita finalizar el proyecto
+<b>Administrador</b> solicita finalizar la ejecución del proyecto
 end note
 
 state finalizarProyecto as "finalizarProyecto()" {
+    state "Presentando resumen de ejecución" as Resumen
+    state "¿Confirmar envío a revisión?" as Confirmacion <<choice>>
+    state "Validando datos de cierre" as Validando
+    state "¿Estado permite finalizar?" as Valida <<choice>>
+    state "Proyecto En revisión" as EnRevision
+    state "Mostrando errores" as Error
 
-    state " " as PresentandoProyectoEnRevision
-
-    [*] -[#green]-> PresentandoProyectoEnRevision
+    [*] -[#green]-> Resumen
+    note on link
+    <b>Sistema</b> presenta el proyecto, las fechas y los datos de ejecución
+    end note
+    Resumen -[#green]-> Confirmacion
+    note on link
+    <b>Administrador</b> solicita finalizar la ejecución
+    end note
+    Confirmacion -[#green]-> Validando
+    note on link
+    <b>Administrador</b> solicita enviar el proyecto a revisión
+    end note
+    Confirmacion -[#red]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar y mantener el estado En ejecución
+    end note
+    Validando --> Valida
+    note on link
+    <b>Sistema</b> presenta el resultado de validar que el proyecto está En ejecución
+    end note
+    Valida -[#green]-> EnRevision
     note on link
     <b>Sistema</b> presenta el proyecto en estado En revisión
     end note
-
-    PresentandoProyectoEnRevision -[#green]-> [*]
+    Valida -[#red]-> Error
+    note on link
+    <b>Sistema</b> presenta que el proyecto no está En ejecución
+    end note
+    Error --> Resumen
+    note on link
+    <b>Administrador</b> solicita volver al resumen o cancelar la operación
+    end note
+    EnRevision -[#green]-> [*]
 }
 
 finalizarProyecto -[#green]-> ProyectoAbiertoSalida
+note on link
+<b>Sistema</b> presenta el proyecto en estado En revisión
+end note
 
 @enduml
