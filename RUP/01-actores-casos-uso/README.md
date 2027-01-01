@@ -52,9 +52,9 @@
 | | `Administrador` | Gestión de Propuestas | `abrirPropuesta()`, `abrirPropuestas()`, `crearPropuesta()`, `editarPropuesta()`, `eliminarPropuesta()`, `asignarPersona()`, `desasignarPersona()`, `concederPropuesta()`, `descartarPropuesta()`, `rechazarPropuesta()`, `entregarPropuesta()` |
 | | `Administrador` | Gestión de Persona | `abrirPersona()`, `abrirPersonas()`, `crearPersona()`, `editarPersona()`, `eliminarPersona()`, `asignarATrabajo()`, `desasignarDeTrabajo()` |
 | **Proyectos** | `Administrador` | Gestión de Proyectos | `abrirProyecto()`, `abrirProyectos()`, `editarProyecto()`, `eliminarProyecto()`, `finalizarProyecto()`, `abrirHistorial()` |
-| **Filtrado e Informes** | `Administrador` | Gestión de Organismos | `crearOrganismo()`, `abrirOrganismo()`, `abrirOrganismos()`, `editarOrganismo()`, `eliminarOrganismo()` |
+| **Filtrado e Informes** | `Administrador` | Gestión de Organismos | `crearOrganismo()`, `abrirOrganismo()`, `abrirOrganismos()`, `editarOrganismo()`, `eliminarOrganismo()`, `asignarInforme()`, `desasignarInforme()` |
 | | `Administrador` | Gestión de Usuarios | `abrirUsuarios()`, `crearUsuario()`, `abrirUsuario()`, `editarUsuario()`, `eliminarUsuario()` |
-| | `Administrador` | Gestión de Informes | `abrirInformes()`, `abrirInforme()`, `solicitarInforme()`, `generarInforme()`, `editarInforme()`, `eliminarInforme()`, `descargarInforme()`, `asignarResponsable()`, `desasignarResponsable()`, `filtrarRegistros()` |
+| | `Administrador` | Gestión de Informes | `abrirInformes()`, `abrirInforme()`, `solicitarInforme()`, `generarInforme()`, `editarInforme()`, `eliminarInforme()`, `descargarInforme()`, `asignarResponsable()`, `desasignarResponsable()`, `asignarAOrganismo()`, `desasignarDeOrganismo()`, `filtrarRegistros()` |
 
 ---
 

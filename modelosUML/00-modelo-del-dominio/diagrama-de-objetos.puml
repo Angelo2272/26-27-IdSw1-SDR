@@ -49,8 +49,6 @@ object "institucion1 : OrganismoInstitucional" as institucion {
 object "informe1 : Informe" as informe1 {
   codigo = "INF-001"
   titulo = "Justificación del proyecto"
-  tipo = "Justificación"
-  formato = "PDF"
   fechaSolicitud = "01/03/2027"
   fechaEmision = "15/03/2027"
   periodoCubierto = "Primer trimestre de 2027"
@@ -61,8 +59,6 @@ object "informe1 : Informe" as informe1 {
 object "informe2 : Informe" as informe2 {
   codigo = "INF-002"
   titulo = "Informe de seguimiento"
-  tipo = "Seguimiento"
-  formato = "PDF"
   fechaSolicitud = "05/04/2027"
   fechaEmision = "20/04/2027"
   periodoCubierto = "Primer trimestre de 2027"

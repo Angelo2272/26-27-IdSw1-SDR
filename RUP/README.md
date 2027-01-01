@@ -76,6 +76,8 @@ Matriz de trazabilidad caso por caso sincronizada con [01-actores-casos-uso/](/R
 | **`abrirOrganismos()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | [especificacion.puml](/modelosUML/02-detalle-casos-uso/abrirOrganismos/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/abrirOrganismos/README.md) | *Pendiente* |
 | **`editarOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`eliminarOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`asignarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Media | [especificacion.puml](/modelosUML/02-detalle-casos-uso/asignarInforme/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/asignarInforme/README.md) | *Pendiente* |
+| **`desasignarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Organismos | Media | [especificacion.puml](/modelosUML/02-detalle-casos-uso/desasignarInforme/especificacion.puml) | [Ver ficha](/RUP/02-detalle-casos-uso/desasignarInforme/README.md) | *Pendiente* |
 | **`abrirUsuarios()`** | `Administrador` | Filtrado e Informes · Gestión de Usuarios | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`crearUsuario()`** | `Administrador` | Filtrado e Informes · Gestión de Usuarios | Media | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`abrirUsuario()`** | `Administrador` | Filtrado e Informes · Gestión de Usuarios | Baja | *Pendiente* | *Pendiente* | *Pendiente* |
@@ -90,6 +92,8 @@ Matriz de trazabilidad caso por caso sincronizada con [01-actores-casos-uso/](/R
 | **`descargarInforme()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`asignarResponsable()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`desasignarResponsable()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`asignarAOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
+| **`desasignarDeOrganismo()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Media | *Pendiente* | *Pendiente* | *Pendiente* |
 | **`filtrarRegistros()`** | `Administrador` | Filtrado e Informes · Gestión de Informes | Alta | *Pendiente* | *Pendiente* | *Pendiente* |
 
 </div>

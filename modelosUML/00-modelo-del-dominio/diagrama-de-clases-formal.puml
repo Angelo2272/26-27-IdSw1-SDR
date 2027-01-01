@@ -53,8 +53,6 @@ class OrganismoInstitucional {
 class Informe {
   codigo
   titulo
-  tipo
-  formato
   fechaSolicitud
   fechaEmision
   periodoCubierto
@@ -85,7 +83,7 @@ class GestorDeProyecto
 
 class GestorDePropuesta
 
-class Personal {
+class Persona {
   nombre
   apellidos
   correo
@@ -108,16 +106,16 @@ Propuesta "1" --> "0..1" Proyecto : se convierte
 Convocatoria "1" o-- "0..*" Propuesta : recibe
 EntidadFinanciera "1..*" -d- "0..*" Proyecto : financia >
 
-Personal <|-d- GestorDePropuesta
-Personal <|-d- GestorDeProyecto
-Personal <|-d- Investigador
+Persona <|-d- GestorDePropuesta
+Persona <|-d- GestorDeProyecto
+Persona <|-d- Investigador
 
 Propuesta "0..*" -u- "1" GestorDePropuesta : expone <
 Proyecto "0..*" -u- "1" GestorDeProyecto : coordina <
 Propuesta "0..*" -u- "1..*" Investigador : presenta <
 Proyecto "0..*" -u- "1..*" Investigador : ejecuta <
 
-Personal "1" -- "0..1" Usuario : tiene cuenta >
+Persona "1" -- "0..1" Usuario : posee >
 Usuario "0..1" -d- "0..*" Informe : es responsable de >
 OrganismoExterno "1" -d- "0..*" Informe : solicita >
 Informe "0..*" ..> "0..*" Propuesta : refleja datos de

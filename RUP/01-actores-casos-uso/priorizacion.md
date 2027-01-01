@@ -27,6 +27,10 @@
 | solicitarInforme() | Media |
 | asignarResponsable() | Media |
 | desasignarResponsable() | Media |
+| asignarInforme() | Media |
+| desasignarInforme() | Media |
+| asignarAOrganismo() | Media |
+| desasignarDeOrganismo() | Media |
 | asignarPersona() | Media |
 | desasignarPersona() | Media |
 | asignarATrabajo() | Media |

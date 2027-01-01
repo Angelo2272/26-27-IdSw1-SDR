@@ -23,7 +23,7 @@ class GestorDeProyecto
 
 class GestorDePropuesta
 
-class Personal 
+class Persona 
 
 class Usuario
 
@@ -35,9 +35,9 @@ Propuesta -- Proyecto: se convierte >
 Convocatoria -- Propuesta: recibe >
 EntidadFinanciera -- Proyecto : financia > 
 
-Personal <|-- Investigador
-Personal <|-- GestorDePropuesta
-Personal <|-- GestorDeProyecto 
+Persona <|-- Investigador
+Persona <|-- GestorDePropuesta
+Persona <|-- GestorDeProyecto 
 
 Propuesta -u- GestorDePropuesta : expone <
 Proyecto -u- GestorDeProyecto : coordina < 
@@ -47,7 +47,7 @@ Proyecto -u- Investigador: ejecuta <
 OrganismoExterno -d- Informe: solicita >
 Informe -- Propuesta : refleja datos de >
 Informe -- Proyecto : refleja datos de >
-Personal -- Usuario : tiene cuenta >
+Persona -- Usuario : posee >
 Usuario -- Informe : es responsable de >
 
 @enduml
