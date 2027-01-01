@@ -1,9 +1,19 @@
 @startuml
 left to right direction
+skinparam ranksep 60
+skinparam nodesep 12
 
-actor Administrador as admin
+actor "Administrador" as admin
 
-package "Gestión de Proyectos"{
+package "Gestión de Usuarios" {
+  usecase "abrirUsuarios()" as abrirUsuarios
+  usecase "crearUsuario()" as crearUsuario
+  usecase "abrirUsuario()" as abrirUsuario
+  usecase "editarUsuario()" as editarUsuario
+  usecase "eliminarUsuario()" as eliminarUsuario
+}
+
+package "Gestión de Proyectos" {
   usecase "abrirProyecto()" as abrirProyecto
   usecase "abrirProyectos()" as abrirProyectos
   usecase "editarProyecto()" as editarProyecto
@@ -11,6 +21,12 @@ package "Gestión de Proyectos"{
   usecase "finalizarProyecto()" as finalizarProyecto
   usecase "abrirHistorial()" as abrirHistorial
 }
+
+abrirUsuarios -- admin
+crearUsuario -- admin
+abrirUsuario -- admin
+editarUsuario -- admin
+eliminarUsuario -- admin
 
 admin -- abrirProyecto
 admin -- abrirProyectos

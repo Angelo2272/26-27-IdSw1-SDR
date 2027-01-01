@@ -17,10 +17,13 @@ package "Gestión de Organismos" {
 package "Gestión de Informes" {
     usecase abrirInformes as "abrirInformes()"
     usecase abrirInforme as "abrirInforme()"
+    usecase solicitarInforme as "solicitarInforme()"
     usecase generarInforme as "generarInforme()"
     usecase editarInforme as "editarInforme()"
     usecase eliminarInforme as "eliminarInforme()"
     usecase descargarInforme as "descargarInforme()"
+    usecase asignarResponsable as "asignarResponsable()"
+    usecase desasignarResponsable as "desasignarResponsable()"
     usecase filtrarRegistros as "filtrarRegistros()"
 }
 
@@ -32,10 +35,13 @@ eliminarOrganismo -- admin
 
 admin -- abrirInformes
 admin -- abrirInforme
+admin -- solicitarInforme
 admin -- generarInforme
 admin -- editarInforme
 admin -- eliminarInforme
 admin -- descargarInforme
+admin -- asignarResponsable
+admin -- desasignarResponsable
 admin -- filtrarRegistros
 
 @enduml
