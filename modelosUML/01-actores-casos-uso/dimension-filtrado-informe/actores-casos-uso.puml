@@ -14,14 +14,6 @@ package "Gestión de Organismos" {
     usecase eliminarOrganismo as "eliminarOrganismo()"
 }
 
-package "Gestión de Usuarios" {
-    usecase abrirUsuarios as "abrirUsuarios()"
-    usecase crearUsuario as "crearUsuario()"
-    usecase abrirUsuario as "abrirUsuario()"
-    usecase editarUsuario as "editarUsuario()"
-    usecase eliminarUsuario as "eliminarUsuario()"
-}
-
 package "Gestión de Informes" {
     usecase abrirInformes as "abrirInformes()"
     usecase abrirInforme as "abrirInforme()"
@@ -40,12 +32,6 @@ abrirOrganismo -- admin
 abrirOrganismos -- admin
 editarOrganismo -- admin
 eliminarOrganismo -- admin
-
-admin -- abrirUsuarios
-admin -- crearUsuario
-admin -- abrirUsuario
-admin -- editarUsuario
-admin -- eliminarUsuario
 
 admin -- abrirInformes
 admin -- abrirInforme

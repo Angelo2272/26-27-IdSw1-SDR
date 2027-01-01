@@ -21,10 +21,10 @@
 |![Actores y Casos de Uso — Dimensión Propuesta](/images/01-actores-casos-uso/dimension-propuesta/actores-casos-uso.svg)|![Actores y Casos de Uso — Dimensión Filtrado e Informes](/images/01-actores-casos-uso/dimension-filtrado-informe/actores-casos-uso.svg)|
 |<div align=right><sup><i>[Código fuente](/modelosUML/01-actores-casos-uso/dimension-propuesta/actores-casos-uso.puml)</i></sup></div>|<div align=right><sup><i>[Código fuente](/modelosUML/01-actores-casos-uso/dimension-filtrado-informe/actores-casos-uso.puml)</i></sup></div>|
 
-|Proyectos|
+|Proyectos y Usuarios|
 |:-:|
-|![Actores y Casos de Uso — Dimensión Proyecto](/images/01-actores-casos-uso/dimension-proyecto/actores-casos-uso.svg)|
-|<div align=right><sup><i>[Código fuente](/modelosUML/01-actores-casos-uso/dimension-proyecto/actores-casos-uso.puml)</i></sup></div>|
+|![Actores y Casos de Uso — Dimensión Proyectos y Usuarios](/images/01-actores-casos-uso/dimension-usuario-proyecto/actores-casos-uso.svg)|
+|<div align=right><sup><i>[Código fuente](/modelosUML/01-actores-casos-uso/dimension-usuario-proyecto/actores-casos-uso.puml)</i></sup></div>|
 
 </div>
 
@@ -51,9 +51,9 @@
 | | `Administrador` | Gestión de Convocatorias | `abrirConvocatoria()`, `abrirConvocatorias()`, `crearConvocatoria()`, `editarConvocatoria()`, `eliminarConvocatoria()` |
 | | `Administrador` | Gestión de Propuestas | `abrirPropuesta()`, `abrirPropuestas()`, `crearPropuesta()`, `editarPropuesta()`, `eliminarPropuesta()`, `asignarPersona()`, `desasignarPersona()`, `concederPropuesta()`, `descartarPropuesta()`, `rechazarPropuesta()`, `entregarPropuesta()` |
 | | `Administrador` | Gestión de Persona | `abrirPersona()`, `abrirPersonas()`, `crearPersona()`, `editarPersona()`, `eliminarPersona()`, `asignarATrabajo()`, `desasignarDeTrabajo()` |
-| **Proyectos** | `Administrador` | Gestión de Proyectos | `abrirProyecto()`, `abrirProyectos()`, `editarProyecto()`, `eliminarProyecto()`, `finalizarProyecto()`, `abrirHistorial()` |
-| **Filtrado e Informes** | `Administrador` | Gestión de Organismos | `crearOrganismo()`, `abrirOrganismo()`, `abrirOrganismos()`, `editarOrganismo()`, `eliminarOrganismo()`, `asignarInforme()`, `desasignarInforme()` |
+| **Proyectos y Usuarios** | `Administrador` | Gestión de Proyectos | `abrirProyecto()`, `abrirProyectos()`, `editarProyecto()`, `eliminarProyecto()`, `finalizarProyecto()`, `abrirHistorial()` |
 | | `Administrador` | Gestión de Usuarios | `abrirUsuarios()`, `crearUsuario()`, `abrirUsuario()`, `editarUsuario()`, `eliminarUsuario()` |
+| **Filtrado e Informes** | `Administrador` | Gestión de Organismos | `crearOrganismo()`, `abrirOrganismo()`, `abrirOrganismos()`, `editarOrganismo()`, `eliminarOrganismo()`, `asignarInforme()`, `desasignarInforme()` |
 | | `Administrador` | Gestión de Informes | `abrirInformes()`, `abrirInforme()`, `solicitarInforme()`, `generarInforme()`, `editarInforme()`, `eliminarInforme()`, `descargarInforme()`, `asignarResponsable()`, `desasignarResponsable()`, `asignarAOrganismo()`, `desasignarDeOrganismo()`, `filtrarRegistros()` |
 
 ---
