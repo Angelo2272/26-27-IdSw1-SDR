@@ -54,6 +54,7 @@ object "informe1 : Informe" as informe1 {
   periodoCubierto = "Primer trimestre de 2027"
   estado = "Entregado"
   contenidoAdicional = "Información complementaria"
+  observaciones = "Justificación entregada en plazo"
 }
 
 object "informe2 : Informe" as informe2 {
@@ -64,6 +65,7 @@ object "informe2 : Informe" as informe2 {
   periodoCubierto = "Primer trimestre de 2027"
   estado = "En elaboración"
   contenidoAdicional = "Seguimiento de actividades y resultados"
+  observaciones = "Incluir métricas de ejecución del trimestre"
 }
 
 object "investigador1 : Investigador" as investigador {
@@ -108,6 +110,12 @@ object "gestorProp1 : GestorDePropuesta" as gestorProp {
   estado = "Activo"
 }
 
+object "usuario1 : Usuario" as usuario1 {
+  nombreUsuario = "pfernandez"
+  clave = "********"
+  estado = "Activo"
+}
+
 entidad -- convocatoria : abre
 propuesta --> proyecto : se convierte
 convocatoria -- propuesta : recibe
@@ -117,9 +125,12 @@ propuesta -- gestorProp : expone
 proyecto -- gestorProy : coordina
 propuesta -- investigador : presenta
 proyecto -- investigador : ejecuta
+gestorProy -- usuario1 : posee
 
 institucion -- informe1 : solicita
 entidad -- informe2 : solicita
+usuario1 -- informe1 : es responsable de
+usuario1 -- informe2 : es responsable de
 informe1 ..> propuesta : refleja datos de
 informe2 ..> propuesta : refleja datos de
 informe1 ..> proyecto : refleja datos de
